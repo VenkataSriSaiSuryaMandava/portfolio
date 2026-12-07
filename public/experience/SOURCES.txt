@@ -1,0 +1,7 @@
+Company logos used for employer identification.
+Trademarks belong to their respective owners.
+
+visa: https://commons.wikimedia.org/wiki/Special:FilePath/Visa_Inc._logo_%282021%E2%80%93present%29.svg
+honeywell: https://commons.wikimedia.org/wiki/Special:FilePath/Honeywell_logo.svg
+jpmorgan-chase: https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_JPMorganChase_2024.svg
+codegnan: https://codegnan.com/wp-content/w3-webp/uploads/2023/05/Codegnan-New-Logo.pngw3.webp

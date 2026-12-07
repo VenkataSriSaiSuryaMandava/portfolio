@@ -1,0 +1,23 @@
+Project showcase visual sources
+Generated illustrations are conceptual, not software screenshots.
+
+Aegis AI — Personal Agent: Actual public demo page
+  https://aegis-ai-369j.onrender.com/
+Dispute Triage Lab: Actual project dashboard screenshot
+  https://github.com/VenkataSriSaiSuryaMandava/Dispute-Triage-Lab/blob/main/docs/images/dashboard.png (verified blob 84b37d4f6276803984eb3c25edc844aebd45e5d0)
+Computer-Use Automation System: Project illustration
+  Original generated concept artwork
+RoomieConnect: Actual public demo page
+  https://roomieconnect-web.onrender.com/
+Crime Analytics System: Project illustration
+  Original generated concept artwork
+DeepMed: Project illustration
+  Original generated concept artwork
+Blood Sugar Regulatory System: Project illustration
+  Original generated concept artwork
+Smart Parking System: Project illustration
+  Original generated concept artwork
+Cloud-Native AI Platform for Crop Stress Detection: Project illustration
+  Original generated concept artwork
+Portfolio Website: Actual local homepage preview
+  Local production homepage preview

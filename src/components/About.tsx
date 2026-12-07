@@ -1,44 +1,82 @@
 "use client";
 
-import { motion } from 'framer-motion';
-import SectionHeading from '@/components/SectionHeading';
+import { motion, useReducedMotion } from "framer-motion";
+import { DeveloperWorkspace } from "@/components/ui/WorkspaceIllustrations";
 
-/**
- * About section shares a concise professional summary.  Replace the
- * placeholder text with your own story and highlights.  The paragraph
- * reveals itself smoothly as it enters the viewport.
- */
 export default function About() {
+  const reduce = useReducedMotion();
+
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <SectionHeading title="About Me" subtitle="My background, interests and approach to engineering" />
-      <motion.div
-        className="mx-auto mt-8 max-w-[70ch] rounded-3xl p-[1px] bg-gradient-to-r from-primary/25 via-sky-300/15 to-violet-300/15 shadow-lg shadow-black/5 dark:shadow-black/30"
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        whileHover={{ y: -2 }}
-      >
-        <div className="rounded-3xl bg-white/45 dark:bg-black/25 backdrop-blur-xl p-6 sm:p-8">
-          <p className="text-center text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
-            I'm an AI and Software Engineer with a background in
-            distributed systems, full-stack development and applied
-            artificial intelligence. My experience at Visa, Honeywell,
-            JPMorgan Chase and Codegnan spans payment infrastructure,
-            industrial intelligence and scalable software applications.
-            I've worked on systems processing millions of daily
-            transactions and telemetry events, built intelligent
-            diagnostic workflows, and optimized distributed services
-            for performance and reliability. I'm particularly interested
-            in agentic AI, system design and building intelligent
-            applications that remain dependable in real-world environments.
-            Beyond my professional work, I enjoy developing personal
-            projects, exploring emerging technologies and solving
-            challenging engineering problems.
+    <section
+      id="about"
+      className="mx-auto max-w-6xl px-5 py-24
+                 sm:px-8 lg:px-10"
+    >
+      <div className="grid grid-cols-1 items-start
+                      gap-8 lg:grid-cols-[1fr_1.65fr]
+                      lg:gap-14">
+
+        {/* Left-aligned heading */}
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: reduce ? 0 : 0.5 }}
+          className="min-w-0 text-left lg:pt-2"
+        >
+          <div className="mb-5 h-1 w-12 rounded-full
+                          bg-primary/80" />
+
+          <h2 className="text-3xl font-extrabold
+                         tracking-tight md:text-4xl">
+            About Me
+          </h2>
+
+          <p className="mt-4 max-w-xs text-sm
+                        leading-relaxed text-gray-600
+                        dark:text-gray-400">
+            My background, interests and approach
+            to engineering.
           </p>
-        </div>
-      </motion.div>
+          <div className="mt-6">
+            <DeveloperWorkspace />
+          </div>
+        </motion.div>
+
+        {/* Wider, properly aligned biography */}
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: reduce ? 0 : 0.6 }}
+          data-accent="1"
+          className="card-surface w-full min-w-0
+                     p-6 sm:p-8 lg:p-9"
+        >
+
+          <div className="space-y-5 text-left
+                          text-base leading-[1.85]
+                          text-gray-800 dark:text-gray-200
+                          lg:text-justify">
+
+            <p>
+              I&#x27;m an AI &amp; Software Engineer focused on building scalable backend systems, full-stack applications, and reliable agentic AI solutions. My experience at Visa, Honeywell, and JPMorgan Chase spans payment infrastructure, distributed financial systems, industrial software, and intelligent workflow automation. I work primarily with Java, Python, C++, and TypeScript, leveraging Spring Boot, FastAPI, React, Kafka, and Kubernetes to build high-performance production software.
+            </p>
+
+            <p>
+              My work combines traditional software engineering with modern AI capabilities, including multi-agent orchestration, MCP, advanced RAG, and AI evaluations using LangGraph, LangSmith, and DeepEval. At Visa, I&#x27;ve automated dispute workflows, reducing manual escalation time by 40%. At Honeywell, I built systems processing 10M+ daily events and accelerated root-cause triage by 35%, while at JPMorgan Chase, I engineered distributed banking services achieving sub-80ms latency. I emphasize system design, automated testing, AI-generated code verification, and production reliability throughout the engineering lifecycle.
+            </p>
+
+            <p>
+              Beyond my professional work, I&#x27;m building Aegis AI, a privacy-first personal agent designed to simplify fragmented career and productivity workflows through intelligent automation and persistent context. I&#x27;ve also developed RoomieConnect, an AI-powered expense management platform, and contributed to open-source projects including Kubernetes and PyTorch. I enjoy taking end-to-end ownership of software products, from identifying problems and defining requirements to architecture, implementation, evaluation, and deployment, making AI-powered applications more reliable, practical, and useful.
+            </p>
+
+          </div>
+        </motion.div>
+
+      </div>
     </section>
   );
 }

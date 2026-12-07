@@ -6,15 +6,29 @@ import SectionHeading from "@/components/SectionHeading";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { certifications } from "@/data/certifications";
 
-const INITIAL_VISIBLE = 3;
+const INITIAL_VISIBLE = 2;
+
+const featuredTitles = [
+  "AWS Certified Solutions Architect – Associate",
+  "Microsoft Certified: Azure Fundamentals"
+];
+
+const featuredCerts = featuredTitles
+  .map(title => certifications.find(c => c.title === title))
+  .filter((c): c is (typeof certifications)[number] => Boolean(c));
+
+const orderedCerts = [
+  ...featuredCerts,
+  ...certifications.filter(c => !featuredTitles.includes(c.title))
+];
 
 export default function Certifications() {
   const [expanded, setExpanded] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const visibleCerts = expanded
-    ? certifications
-    : certifications.slice(0, INITIAL_VISIBLE);
+    ? orderedCerts
+    : orderedCerts.slice(0, INITIAL_VISIBLE);
 
   function toggleExpanded() {
     setExpanded((prev) => {
@@ -50,12 +64,12 @@ export default function Certifications() {
       <div className="mx-auto max-w-6xl mt-10">
         <motion.div layout className="grid gap-6">
           <AnimatePresence>
-            {visibleCerts.map((c, idx) => {
+            {visibleCerts.map((c) => {
               const href = c.credentialUrl || "#";
               const { issued, expires } = parseIssuedExpires(c.date);
 
               return (
-                <SectionReveal key={`${c.title}-${idx}`}>
+                <SectionReveal key={c.title}>
                   <motion.a
                     layout
                     href={href}
@@ -118,12 +132,15 @@ export default function Certifications() {
             <button
               type="button"
               onClick={toggleExpanded}
+              aria-expanded={expanded}
               className="rounded-full border border-primary/40 px-6 py-3
                          text-sm font-semibold text-primary
                          hover:bg-primary/10 transition
                          focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
-              {expanded ? "Show less" : "Show more certifications"}
+              {expanded
+                ? "Show fewer certifications"
+                : `Show ${certifications.length - INITIAL_VISIBLE} more certifications`}
             </button>
           </div>
         )}

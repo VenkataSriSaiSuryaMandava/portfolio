@@ -11,7 +11,7 @@ import SectionReveal from '@/components/ui/SectionReveal';
 const CONTACT = {
   email: 'mandavavenkatasrisaisurya@gmail.com',
   phone: '7169085504',
-  locationCity: 'Fremont, California (Open to Relocation)',
+  locationCity: 'Fremont, California',
   locationCountry: 'United States',
   github: 'https://github.com/VenkataSriSaiSuryaMandava',
   linkedin: 'https://www.linkedin.com/in/venkatasrisaisuryamandava/',
@@ -45,16 +45,63 @@ export default function BasicInfo() {
         <SectionHeading title="Basic Information" subtitle="Professional profile and contact information" />
       </SectionReveal>
 
-      <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="mx-auto mt-10 max-w-6xl">
+
+        {/* Physical monitor frame */}
+
+        <div className="rounded-[2rem] border border-gray-300/80
+                        bg-gradient-to-b from-gray-200 to-gray-300
+                        p-2.5 shadow-2xl
+                        dark:border-gray-700 dark:from-gray-800
+                        dark:to-gray-950 sm:p-3">
+
+          {/* Display */}
+
+          <div className="overflow-hidden rounded-[1.4rem]
+                          border border-black/10 bg-white/90
+                          dark:border-white/10 dark:bg-gray-950">
+
+            {/* Display title bar */}
+
+            <div className="flex flex-wrap items-center
+                            justify-between gap-3 border-b
+                            border-gray-200/80 px-4 py-3
+                            dark:border-gray-800 sm:px-6">
+
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </div>
+
+              <span className="text-sm font-semibold
+                               text-gray-700 dark:text-gray-200">
+                Professional Profile
+              </span>
+
+              <span className="inline-flex items-center gap-2
+                               rounded-full bg-emerald-500/10
+                               px-3 py-1 text-xs font-medium
+                               text-emerald-700 dark:text-emerald-400">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Available
+              </span>
+
+            </div>
+
+            {/* Existing interactive contact information */}
+
+            <div className="grid grid-cols-1 items-stretch
+                            gap-5 p-4 lg:grid-cols-2 sm:p-6">
         {/* Left column: Email / Phone / Location */}
-        <SectionReveal delay={0.05}>
+        <SectionReveal delay={0.05} className="h-full min-w-0">
           <motion.div
             data-accent="1"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.5 }}
-            className="card-surface card-hover p-6"
+            className="card-surface p-4 sm:p-6 h-full"
           >
             <div className="space-y-4">
               <div className="rounded-2xl border border-gray-200/60 dark:border-gray-800/60 bg-white/50 dark:bg-black/25 p-4">
@@ -104,14 +151,14 @@ export default function BasicInfo() {
         </SectionReveal>
 
         {/* Right column: Quick links (stacked) */}
-        <SectionReveal delay={0.1}>
+        <SectionReveal delay={0.1} className="h-full min-w-0">
           <motion.div
             data-accent="2"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.5 }}
-            className="card-surface card-hover p-6"
+            className="card-surface p-4 sm:p-6 h-full"
           >
             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Quick Links</h3>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">GitHub, LinkedIn, Email</p>
@@ -125,6 +172,34 @@ export default function BasicInfo() {
 
           </motion.div>
         </SectionReveal>
+            </div>
+          </div>
+
+          {/* Monitor bottom bezel */}
+
+          <div className="flex h-7 items-center justify-center">
+            <span className="h-1.5 w-1.5 rounded-full
+                             bg-emerald-500 shadow-sm
+                             shadow-emerald-400/50" />
+          </div>
+        </div>
+
+        {/* Monitor stand */}
+
+        <div aria-hidden="true" className="flex flex-col items-center">
+
+          <div className="h-10 w-24 bg-gradient-to-b
+                          from-gray-400 to-gray-300
+                          dark:from-gray-800 dark:to-gray-700
+                          sm:h-14 sm:w-28" />
+
+          <div className="h-3 w-44 rounded-t-xl rounded-b-md
+                          bg-gradient-to-b from-gray-300 to-gray-400
+                          shadow-lg dark:from-gray-700
+                          dark:to-gray-800 sm:w-56" />
+
+        </div>
+
       </div>
     </section>
   );

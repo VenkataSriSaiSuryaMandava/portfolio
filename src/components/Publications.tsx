@@ -32,30 +32,31 @@ export default function Publications() {
         />
       </SectionReveal>
 
-      <div className="mt-10 grid grid-cols-1 gap-6">
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {publications.map((pub, idx) => {
           const isHighlighted = !!highlightId && pub.id === highlightId;
 
           return (
-            <SectionReveal key={pub.title} delay={idx * 0.03}>
+            <SectionReveal key={pub.title} delay={idx * 0.03} className="h-full">
               <motion.article
                 id={pub.id ? `pub-${pub.id}` : undefined}
+                data-accent={(idx % 6).toString()}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.5 }}
                 className={[
-                  "group card-surface card-hover p-6 shadow-[0_18px_80px_-60px_rgba(0,0,0,0.35)] transition",
+                  "group card-surface card-hover p-5 h-full flex flex-col shadow-[0_18px_80px_-60px_rgba(0,0,0,0.35)] transition",
                   isHighlighted ? "ring-1 ring-primary/30 border-primary/40 shadow-primary/15" : ""
                 ].join(" ")}
               >
-                <div className="min-w-0">
+                <div className="min-w-0 flex flex-col flex-1">
                   <h3 className="text-lg font-semibold tracking-tight text-gray-900 dark:text-gray-100 break-words">
                     {pub.title}
                   </h3>
 
                   {/* Match the certificate-style meta blocks (no truncation) */}
-                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-2">
                     <Meta label="Publication" value={pub.venue} />
                     <Meta label="Date" value={pub.date} />
                   </div>
@@ -64,7 +65,7 @@ export default function Publications() {
                     {pub.description}
                   </p>
 
-                  <div className="mt-5">
+                  <div className="mt-auto pt-5">
                     {/* Match the 'View Certificate' pill styling */}
                     <a
                       href={pub.url}

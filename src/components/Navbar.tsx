@@ -1,6 +1,5 @@
 "use client";
 
-import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
 import { useTheme } from '@/components/ThemeProvider';
@@ -50,24 +49,16 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mt-3 rounded-2xl border border-gray-200/60 dark:border-gray-800/60 bg-white/70 dark:bg-gray-950/55 backdrop-blur-xl shadow-sm">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            {/* Left: clean brand (no name, no noisy icon) */}
-            <Link
-              href="#hero"
-              className="font-semibold tracking-tight text-gray-900 dark:text-gray-50 hover:text-primary transition-colors"
-              aria-label="Back to top"
-            >
-              Portfolio
-            </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary">
+            <nav className="hidden xl:flex flex-1 items-center justify-between gap-1" aria-label="Primary">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className={`px-2 py-2 rounded-full text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+                    className={`px-2 py-2 rounded-full text-sm whitespace-nowrap font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                       isActive
                         ? 'bg-primary/10 text-primary'
                         : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100/70 dark:hover:bg-gray-900/40'
@@ -80,7 +71,7 @@ export default function Navbar() {
             </nav>
 
             {/* Right controls */}
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -104,7 +95,7 @@ export default function Navbar() {
           {/* Mobile menu */}
           {open ? (
             <div className="xl:hidden border-t border-gray-200/60 dark:border-gray-800/60 px-3 py-3">
-              <nav className="grid gap-1" aria-label="Mobile">
+              <nav className="grid max-h-[70vh] overflow-y-auto gap-1" aria-label="Mobile">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeId === item.id;
                   return (

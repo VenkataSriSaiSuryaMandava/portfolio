@@ -1,184 +1,244 @@
 "use client";
 
-import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useEffect, useMemo, useState } from 'react';
-import MagneticButton from '@/components/ui/MagneticButton';
-import MeshGradient from '@/components/ui/MeshGradient';
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion
+} from "framer-motion";
+import {
+  FiArrowUpRight,
+  FiDownload,
+  FiMapPin
+} from "react-icons/fi";
+import MeshGradient from "@/components/ui/MeshGradient";
 
-/**
- * Hero section displays your name, professional title with a typing effect,
- * a short tagline and call‑to‑action buttons.  It uses motion animations
- * for the headline and subtitle to create a polished first impression.
- */
+const phrases = [
+  "Building Agentic AI Systems",
+  "Engineering Scalable Distributed Systems",
+  "Developing Intelligent Full-Stack Applications"
+];
+
 export default function Hero() {
   const reduce = useReducedMotion();
-
-  const phrases = useMemo(
-    () => [
-      'Building software that scales',
-      'Designing systems that stay reliable',
-      'Making intelligence useful',
-    ],
-    []
-  );
-
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const highlightKeys = useMemo(() => ['frontend', 'backend', 'cloud', 'ai'] as const, []);
-  const [highlightIndex, setHighlightIndex] = useState(0);
 
   useEffect(() => {
     if (reduce) return;
-    const id = window.setInterval(() => {
-      setPhraseIndex((p) => (p + 1) % phrases.length);
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, [phrases.length, reduce]);
 
-  useEffect(() => {
-    if (reduce) return;
-    const id = window.setInterval(() => {
-      setHighlightIndex((i) => (i + 1) % highlightKeys.length);
-    }, 820);
-    return () => window.clearInterval(id);
-  }, [highlightKeys.length, reduce]);
+    const interval = window.setInterval(() => {
+      setPhraseIndex(
+        (previous) => (previous + 1) % phrases.length
+      );
+    }, 3000);
 
-  const activeKey = highlightKeys[highlightIndex];
+    return () => window.clearInterval(interval);
+  }, [reduce]);
 
-  function Word({ children, active }: { children: string; active: boolean }) {
-    return (
-      <motion.span
-        className="relative inline-block"
-        animate={
-          reduce
-            ? undefined
-            : active
-              ? { opacity: 1, filter: 'drop-shadow(0 0 10px rgba(99,102,241,0.35))' }
-              : { opacity: 0.78, filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))' }
-        }
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-      >
-        <span className={active ? 'bg-gradient-to-r from-primary/90 via-sky-300/80 to-violet-300/70 bg-clip-text text-transparent' : ''}>
-          {children}
-        </span>
-        <span
-          aria-hidden
-          className={
-            active
-              ? 'pointer-events-none absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-primary/60 via-sky-300/60 to-violet-300/60 opacity-70'
-              : 'pointer-events-none absolute -bottom-1 left-0 h-[2px] w-full rounded-full opacity-0'
-          }
-        />
-      </motion.span>
-    );
-  }
+  const actionClass =
+    "flex min-h-[58px] w-full items-center " +
+    "justify-center gap-2 rounded-2xl bg-primary " +
+    "px-4 py-3 text-sm font-semibold text-white " +
+    "shadow-md shadow-primary/20 transition-colors " +
+    "hover:bg-primary/90 " +
+    "focus-visible:ring-2 focus-visible:ring-primary/50";
 
-  function AnimatedLine() {
-    return <span>{phrases[phraseIndex]}</span>;
-  }
+  const statusClass =
+    "flex min-h-[58px] w-full items-center gap-3 " +
+    "rounded-2xl border border-emerald-500/25 " +
+    "bg-emerald-500/10 px-4 py-3";
 
   return (
-    <section id="hero" className="min-h-screen flex flex-col justify-center items-center text-center relative overflow-hidden px-4">
-      {/* Premium animated background */}
+    <section
+      id="hero"
+      className="relative flex min-h-screen items-center
+                 overflow-hidden px-5 pb-20 pt-32
+                 sm:px-8 lg:px-12"
+    >
       <MeshGradient />
 
-      {/* Profile photo */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="mb-6"
-      >
-        <div className="relative h-32 w-32 sm:h-36 sm:w-36 rounded-full p-[2px] bg-gradient-to-br from-primary/60 via-secondary/30 to-emerald-400/30 shadow-xl shadow-primary/15">
-          <div className="relative h-full w-full overflow-hidden rounded-full bg-white/60 dark:bg-black/30 backdrop-blur">
-            <Image
-              src="/profile.png"
-              alt="Venkata Sri Sai Surya Mandava"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 640px) 128px, 144px"
-            />
+      <div className="relative z-10 mx-auto grid w-full
+                      max-w-6xl grid-cols-1 items-center
+                      gap-10 lg:grid-cols-[0.85fr_1.15fr]
+                      lg:gap-16">
+
+        {/* Large profile photograph */}
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: reduce ? 0 : 0.6 }}
+          className="mx-auto w-full max-w-[400px]"
+        >
+          <div className="rounded-[2rem] bg-gradient-to-br
+                          from-primary/40 via-secondary/25
+                          to-emerald-400/30 p-[2px]
+                          shadow-2xl shadow-primary/10">
+
+            <div className="relative aspect-[4/5]
+                            overflow-hidden rounded-[calc(2rem-2px)]
+                            bg-white/50 dark:bg-black/30">
+
+              <Image
+                src="/profile.png"
+                alt="Venkata Sri Sai Surya Mandava"
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 400px"
+                className="object-cover object-center"
+              />
+
+            </div>
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      <motion.h1
-        className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        Venkata Sri Sai Surya Mandava
-      </motion.h1>
+        {/* Professional identity */}
 
-      {/* Primary line (static) */}
-      <motion.h2
-        className="mt-4 text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.35, duration: 0.7 }}
-      >
-        AI &amp; Software Engineer
-      </motion.h2>
+        <motion.div
+          initial={reduce ? false : { opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{
+            duration: reduce ? 0 : 0.6,
+            delay: reduce ? 0 : 0.1
+          }}
+          className="min-w-0 text-center lg:text-left"
+        >
 
-      {/* Secondary line (animated swap + subtle keyword highlight) */}
-      <div className="mt-4 min-h-[2.25rem] sm:min-h-[2.5rem]">
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={phraseIndex}
-            className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300"
-            initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-          >
-            <AnimatedLine />
-          </motion.p>
-        </AnimatePresence>
+          <h1 className="text-4xl font-extrabold
+                         leading-[1.12] tracking-tight
+                         text-gray-900 dark:text-gray-100
+                         sm:text-5xl">
+
+            <span className="block">
+              Venkata Sri Sai Surya
+            </span>
+
+            <span className="block">
+              Mandava
+            </span>
+
+          </h1>
+
+          <h2 className="mt-5 text-xl font-bold
+                         text-gray-800 dark:text-gray-200
+                         sm:text-2xl lg:text-3xl">
+            AI &amp; Software Engineer
+          </h2>
+
+          {/* Animated engineering specialties */}
+
+          <div className="mt-3 flex min-h-[64px]
+                          items-start justify-center
+                          lg:justify-start">
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={phraseIndex}
+                initial={
+                  reduce
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: 8 }
+                }
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  reduce
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: -8 }
+                }
+                transition={{
+                  duration: reduce ? 0 : 0.3
+                }}
+                className="text-base font-medium
+                           text-primary sm:text-lg"
+              >
+                {phrases[phraseIndex]}
+              </motion.p>
+            </AnimatePresence>
+
+          </div>
+
+          {/* Two-column action and status cards */}
+
+          <div className="mt-5 grid grid-cols-1
+                          gap-3 sm:grid-cols-2">
+
+            {/* Filled action buttons */}
+
+            <div className="grid gap-3">
+
+              <a
+                href="#projects"
+                className={actionClass}
+              >
+                Explore My Work
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
+
+              <a
+                href="/resume.pdf"
+                download
+                className={actionClass}
+              >
+                Download My Resume
+                <FiDownload aria-hidden="true" />
+              </a>
+
+            </div>
+
+            {/* Matching information cards */}
+
+            <div className="grid gap-3">
+
+              <div className={statusClass}>
+                <span className="relative flex h-3 w-3 shrink-0">
+                  <span className="absolute inline-flex h-full
+                                   w-full animate-ping rounded-full
+                                   bg-emerald-400 opacity-40" />
+                  <span className="relative inline-flex h-3 w-3
+                                   rounded-full bg-emerald-500" />
+                </span>
+
+                <div className="text-left">
+                  <p className="text-xs text-emerald-700
+                                dark:text-emerald-400">
+                    Availability
+                  </p>
+                  <p className="text-sm font-semibold
+                                text-gray-800 dark:text-gray-100">
+                    Open to Opportunities
+                  </p>
+                </div>
+              </div>
+
+              <div className={statusClass}>
+
+                <FiMapPin
+                  aria-hidden="true"
+                  className="shrink-0 text-lg
+                             text-emerald-600
+                             dark:text-emerald-400"
+                />
+
+                <div className="text-left">
+                  <p className="text-xs text-emerald-700
+                                dark:text-emerald-400">
+                    Location
+                  </p>
+                  <p className="text-sm font-semibold
+                                text-gray-800 dark:text-gray-100">
+                    Fremont, California
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </motion.div>
       </div>
-
-      <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
-        <MagneticButton>
-          <motion.a
-            href="#projects"
-            aria-label="Explore projects"
-            whileHover={reduce ? undefined : { scale: 1.04 }}
-            whileTap={reduce ? undefined : { scale: 0.98 }}
-            className="px-8 py-3 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:shadow-primary/60 transition-all focus:outline-none focus:ring-2 focus:ring-primary/40"
-          >
-            Explore My Work
-          </motion.a>
-        </MagneticButton>
-
-        <MagneticButton>
-          <motion.a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Download resume PDF"
-            whileHover={reduce ? undefined : { scale: 1.04 }}
-            whileTap={reduce ? undefined : { scale: 0.98 }}
-            className="px-8 py-3 rounded-full border border-primary/50 text-primary dark:text-primary bg-white/10 dark:bg-black/10 backdrop-blur hover:bg-primary hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-primary/40"
-          >
-            Download Resume
-          </motion.a>
-        </MagneticButton>
-      </div>
-
-      <motion.div
-        className="mt-12 flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.1, duration: 0.6 }}
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          Open to Opportunities
-        </span>
-        <span className="hidden sm:inline text-gray-500 dark:text-gray-400">|</span>
-        <span className="hidden sm:inline">Location: <span className="font-medium">Fremont, CA · Open to Relocation</span></span>
-      </motion.div>
     </section>
   );
 }

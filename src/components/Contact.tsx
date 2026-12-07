@@ -1,6 +1,7 @@
 "use client";
 
 import SectionHeading from "@/components/SectionHeading";
+import { CommunicationWorkspace } from "@/components/ui/WorkspaceIllustrations";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { useReducedMotion, motion } from "framer-motion";
 import { useMemo, useState } from "react";
@@ -98,9 +99,9 @@ export default function Contact() {
         />
       </SectionReveal>
 
-      <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* Contact Form */}
-        <SectionReveal delay={0.05}>
+        <SectionReveal delay={0.05} className="min-w-0 lg:order-2">
           <motion.div
             data-accent="3"
             initial={{ opacity: 0, y: 14 }}
@@ -173,7 +174,7 @@ export default function Contact() {
         </SectionReveal>
 
         {/* Quick Links */}
-        <SectionReveal delay={0.1}>
+        <SectionReveal delay={0.1} className="min-w-0 lg:order-1">
           <motion.div
             data-accent="4"
             initial={{ opacity: 0, y: 14 }}
@@ -186,15 +187,22 @@ export default function Contact() {
             <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-br from-primary/25 via-indigo-500/10 to-cyan-400/25 blur-xl opacity-60" />
 
             <div className="relative">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                Quick Links
+              <CommunicationWorkspace />
+
+              <h3 className="mt-3 text-center text-2xl
+                             font-bold tracking-tight
+                             text-gray-900 dark:text-gray-100">
+                Let's connect.
               </h3>
-              <p className="mt-2 text-gray-700 dark:text-gray-300 leading-relaxed">
-              Feel free to reach out if you are looking for a software engineer, have a question,
-              want to explore my work, or just want to connect.
+
+              <p className="mx-auto mt-3 max-w-md text-center
+                            text-sm leading-relaxed
+                            text-gray-700 dark:text-gray-300">
+                Open to engineering opportunities, technical
+                discussions and meaningful collaborations.
               </p>
 
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <Social
                   href={LINKS.github}
                   label="GitHub"

@@ -119,7 +119,7 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.7 }}
       >
-        Engineering beyond the obvious.
+        AI &amp; Software Engineer
       </motion.h2>
 
       {/* Secondary line (animated swap + subtle keyword highlight) */}
@@ -143,9 +143,11 @@ export default function Hero() {
 
       
       <p className="mt-5 max-w-2xl px-4 text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-        I turn complex problems into dependable software,
-        connecting scalable systems, thoughtful product
-        engineering and intelligent automation.
+        I build reliable software, scalable distributed systems and intelligent AI applications, with a focus on performance, security and real-world impact.
+      </p>
+
+      <p className="mt-4 text-sm font-medium text-primary">
+        AWS Certified Solutions Architect – Associate
       </p>
 
       <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">

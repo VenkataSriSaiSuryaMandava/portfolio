@@ -406,48 +406,74 @@ export const skillMeta: Record<string, { level?: 'Core' | 'Proficient' | 'Workin
 export const projects: Project[] = [
   {
     "title": "Aegis AI — Personal Agent",
-    "tagline": "Privacy-first personal AI agent with persistent context and permissioned tools.",
-    "description": "A personal AI agent designed to centralize fragmented career and productivity workflows through persistent context, controlled tool execution and intelligent automation.",
+    "tagline": "Privacy-first personal AI workspace with persistent context and secure local productivity tools.",
+    "description": "A modular personal intelligence platform combining conversational AI, career intelligence, research and productivity through a local-first architecture.",
     "highlights": [
-      "Designed a full-stack architecture using Next.js, TypeScript, FastAPI, SQLite and Gemini APIs.",
-      "Implemented stateful agent orchestration, persistent context and MCP-enabled tool calling.",
-      "Designed granular permission controls for access to personal context and agent actions.",
-      "Evaluated agent reliability using LangSmith and DeepEval.",
-      "Reduced repetitive task execution time by 40% and improved information retrieval speed by 25%."
+      "Built a full-stack architecture using Next.js, TypeScript, FastAPI, SQLite and Gemini APIs.",
+      "Implemented authenticated conversations, persistent workspace records, granular privacy controls and transactional audit events.",
+      "Developed career intelligence workflows for application tracking, resume management and personalized recommendations.",
+      "Separated private owner infrastructure from an isolated public demo using recorded examples.",
+      "Validated the v0.4.0 release with 1,372 backend regression tests, production builds and Docker runtime checks."
     ],
     "tech": [
       "Next.js",
       "TypeScript",
-      "FastAPI",
       "Python",
+      "FastAPI",
       "SQLite",
       "Gemini",
-      "MCP",
-      "LangSmith",
-      "DeepEval"
+      "Docker",
+      "Pytest",
+      "GitHub Actions"
     ],
-    "github": "https://github.com/VenkataSriSaiSuryaMandava/Personal-Agent"
+    "github": "https://github.com/VenkataSriSaiSuryaMandava/Personal-Agent",
+    "demo": "https://aegis-ai-369j.onrender.com",
+    "demoLabel": "Public Demo"
   },
   {
     "title": "Dispute Triage Lab",
-    "tagline": "Deterministic payment dispute analysis with explainable decisions and audit trails.",
-    "description": "An independent engineering project exploring evidence-driven payment dispute triage using synthetic USD transactions and deterministic decision rules.",
+    "tagline": "Explainable payment dispute recommendations with evidence validation and audit trails.",
+    "description": "An independent local prototype integrating an MIT-licensed evidence engine with a custom dashboard, REST API, synthetic USD case adapter and SQLite audit logging.",
     "highlights": [
-      "Implemented a deterministic case engine without external LLM or network dependencies.",
-      "Built an interactive workflow for reviewing dispute evidence, identifying missing information and inspecting decision traces.",
-      "Benchmarked 10,000 local engine calls, reporting approximately 0.016ms P99 execution time.",
-      "Validated decision behavior, scoped inputs and monetary calculations through automated unit tests.",
-      "Designed auditable decision workflows that make individual outcomes explainable and reproducible."
+      "Developed an interactive investigation dashboard and FastAPI integration for ten synthetic payment dispute scenarios.",
+      "Integrated deterministic evidence scoring, critical-evidence validation and configurable decision thresholds.",
+      "Implemented workflow visualization, controlled evidence updates and persistent SQLite audit logging.",
+      "Benchmarked 10,000 local engine evaluations with approximately 0.016ms P99 engine latency and zero failed evaluations.",
+      "Validated decision behavior through five automated tests while preserving human review and local-only execution."
     ],
     "tech": [
       "Python",
-      "Payment Systems",
-      "Decision Engine",
+      "FastAPI",
+      "Pydantic",
+      "SQLite",
+      "REST APIs",
       "Unit Testing",
       "Benchmarking",
-      "Auditability"
+      "GitHub Actions"
     ],
     "github": "https://github.com/VenkataSriSaiSuryaMandava/Dispute-Triage-Lab"
+  },
+  {
+    "title": "Computer-Use Automation System",
+    "tagline": "LLM-assisted workflow discovery with deterministic browser automation.",
+    "description": "An integration system that discovers workflows in legacy enterprise web applications and compiles them into reusable execution artifacts.",
+    "highlights": [
+      "Implemented an LLM-driven Observe-Decide-Act discovery workflow using browser DOM and accessibility state.",
+      "Developed parameterized capability artifacts using Pydantic schemas for structured and reusable execution.",
+      "Built deterministic Playwright replay without requiring LLM inference during execution.",
+      "Integrated domain allowlists, risky-action gates, PII scrubbing and human-in-the-loop escalation.",
+      "Developed automated tests covering execution failures, business errors and safety guardrails."
+    ],
+    "tech": [
+      "Python",
+      "Playwright",
+      "Pydantic",
+      "LLM Agents",
+      "Browser Automation",
+      "Pytest",
+      "Human-in-the-Loop"
+    ],
+    "github": "https://github.com/VenkataSriSaiSuryaMandava/computer-use-automation-system"
   },
   {
     title: 'RoomieConnect',

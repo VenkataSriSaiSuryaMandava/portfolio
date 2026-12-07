@@ -12,9 +12,10 @@ const NAV_ITEMS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'opensource', label: 'Open Source' },
   { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Certifications' },
   { id: 'education', label: 'Education' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'publications', label: 'Publications' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
@@ -59,14 +60,14 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+            <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className={`px-3 py-2 rounded-full text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+                    className={`px-2 py-2 rounded-full text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                       isActive
                         ? 'bg-primary/10 text-primary'
                         : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100/70 dark:hover:bg-gray-900/40'
@@ -92,7 +93,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-gray-200/60 dark:border-gray-800/60 bg-white/50 dark:bg-black/20 hover:bg-white/80 dark:hover:bg-black/40 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                className="xl:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-gray-200/60 dark:border-gray-800/60 bg-white/50 dark:bg-black/20 hover:bg-white/80 dark:hover:bg-black/40 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 aria-label={open ? 'Close menu' : 'Open menu'}
               >
                 {open ? <FiX /> : <FiMenu />}
@@ -102,7 +103,7 @@ export default function Navbar() {
 
           {/* Mobile menu */}
           {open ? (
-            <div className="lg:hidden border-t border-gray-200/60 dark:border-gray-800/60 px-3 py-3">
+            <div className="xl:hidden border-t border-gray-200/60 dark:border-gray-800/60 px-3 py-3">
               <nav className="grid gap-1" aria-label="Mobile">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeId === item.id;

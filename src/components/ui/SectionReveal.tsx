@@ -32,7 +32,7 @@ export default function SectionReveal({ children, className = "", delay = 0, ...
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0, rootMargin: "0px" }
     );
 
     obs.observe(el);

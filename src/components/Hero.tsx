@@ -138,18 +138,6 @@ export default function Hero() {
         </AnimatePresence>
       </div>
 
-      
-      
-
-      
-      <p className="mt-5 max-w-2xl px-4 text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-        I build reliable software, scalable distributed systems and intelligent AI applications, with a focus on performance, security and real-world impact.
-      </p>
-
-      <p className="mt-4 text-sm font-medium text-primary">
-        AWS Certified Solutions Architect – Associate
-      </p>
-
       <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
         <MagneticButton>
           <motion.a

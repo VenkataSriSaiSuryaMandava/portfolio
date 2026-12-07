@@ -25,7 +25,7 @@ export default function Projects() {
       <SectionReveal>
         <SectionHeading
           title="Projects"
-          subtitle="Minimal by default, rich on interaction — designed for recruiters who scan fast and dive deeper when it matters."
+          subtitle="Ideas turned into working systems, with a focus on real problems, engineering decisions and measurable outcomes."
         />
       </SectionReveal>
 

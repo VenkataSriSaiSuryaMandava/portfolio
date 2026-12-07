@@ -11,7 +11,7 @@ import SectionHeading from '@/components/SectionHeading';
 export default function About() {
   return (
     <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <SectionHeading title="About Me" subtitle="Get to know me" />
+      <SectionHeading title="About Me" subtitle="How I think, what I build, and why it matters" />
       <motion.div
         className="mx-auto mt-8 max-w-[70ch] rounded-3xl p-[1px] bg-gradient-to-r from-primary/25 via-sky-300/15 to-violet-300/15 shadow-lg shadow-black/5 dark:shadow-black/30"
         initial={{ opacity: 0, y: 14 }}
@@ -22,7 +22,19 @@ export default function About() {
       >
         <div className="rounded-3xl bg-white/45 dark:bg-black/25 backdrop-blur-xl p-6 sm:p-8">
           <p className="text-center text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
-            I’m a software engineer who builds reliable, high-performance software across frontend, backend, and cloud systems, with a strong foundation in AI and machine learning. I focus on clean code, thoughtful system design, and creating products that are scalable, intuitive, and dependable in real-world use. I approach problems with ownership and discipline—breaking down complexity, learning fast, and delivering practical solutions. I’m ready to take responsibility, solve meaningful problems, and build software that teams and users trust.
+            What interests me most about engineering is the
+            work beneath the surface: how systems behave under
+            pressure, how failures are handled, and how small
+            design decisions shape the reliability of an entire
+            product. My experience spans financial infrastructure,
+            industrial intelligence and full-stack software.
+            I enjoy connecting these disciplines with applied AI,
+            not simply adding intelligence to applications, but
+            making it useful, predictable and dependable.
+            Beyond my professional work, I build personal tools,
+            explore new technologies and contribute to open-source
+            projects. I believe good engineering is measured by
+            the problems it solves, not just the technologies it uses.
           </p>
         </div>
       </motion.div>

@@ -10,26 +10,26 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   // Update this to your real domain once deployed (e.g. https://yourdomain.com)
-  metadataBase: new URL('https://example.com'),
+  metadataBase: new URL('https://portfolio-steel-one-10.vercel.app/'),
   title: {
     default: 'Venkata Sri Sai Surya Mandava - Portfolio',
     template: '%s | Venkata Sri Sai Surya Mandava - Portfolio',
   },
   description:
-    'Software Engineer portfolio showcasing production-grade projects, experience, skills, and credentials.',
+    'Explore the engineering work, projects, research and ideas of Venkata Sri Sai Surya Mandava, focused on dependable software, distributed systems and applied AI.',
   openGraph: {
     title: 'Venkata Sri Sai Surya Mandava - Portfolio',
     description:
-      'Software Engineer portfolio showcasing production-grade projects, experience, skills, and credentials.',
+      'Explore the engineering work, projects, research and ideas of Venkata Sri Sai Surya Mandava, focused on dependable software, distributed systems and applied AI.',
     type: 'website',
-    url: 'https://example.com',
+    url: 'https://portfolio-steel-one-10.vercel.app/',
     siteName: 'Venkata Sri Sai Surya Mandava - Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Venkata Sri Sai Surya Mandava - Portfolio',
     description:
-      'Software Engineer portfolio showcasing production-grade projects, experience, skills, and credentials.',
+      'Explore the engineering work, projects, research and ideas of Venkata Sri Sai Surya Mandava, focused on dependable software, distributed systems and applied AI.',
   },
   icons: {
     icon: '/favicon.svg',

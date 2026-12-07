@@ -98,17 +98,16 @@ export default function Skills() {
   useReducedMotion();
 
   const categorySubtitle: Record<string, string> = {
-    "Programming Languages": "Languages I use to build real-world software.",
-    "Frameworks & Libraries": "Frameworks and libraries for modern web applications.",
-    Frontend: "UI engineering for responsive, accessible experiences.",
-    Backend: "APIs and backend systems that scale reliably.",
-    Databases: "Data stores for fast, consistent, and secure systems.",
-    "Tools & Platforms": "Tools I use to build, test, and ship software.",
-    "Testing & Quality": "Testing practices that keep software reliable.",
-    "Cloud & DevOps": "Cloud infrastructure and deployment workflows.",
-    "AI / ML": "Tools for building and applying ML-driven features.",
-    "Core Concepts": "CS fundamentals that guide my engineering decisions.",
-  };
+    "Programming Languages": "Languages for systems, backend and full-stack development.",
+    "Frameworks & Libraries": "Frameworks for building modern applications and services.",
+    "Backend & Distributed Systems": "Scalable services, event-driven architectures and reliable processing.",
+    "Agentic AI & Machine Learning": "Intelligent agents, model integration and retrieval systems.",
+    "AI Evaluation & Security": "Agent reliability, evaluation frameworks and responsible execution.",
+    "Databases & Data Infrastructure": "Relational, distributed and vector-based data storage.",
+    "Cloud & DevOps": "Cloud infrastructure, containers and automated deployments.",
+    "Observability & Testing": "Monitoring, automated validation and production reliability.",
+    "Security & Developer Tools": "Secure engineering workflows and AI-assisted development."
+};
 
   return (
     <section

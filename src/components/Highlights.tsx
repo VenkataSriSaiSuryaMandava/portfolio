@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FiFolder, FiLink, FiShield, FiZap } from 'react-icons/fi';
 
@@ -13,15 +13,15 @@ export default function Highlights() {
 
   const chips = useMemo(
     () => [
-      'React / Next.js',
-      'Backend & APIs',
-      'Databases',
-      'Cloud',
-      'AI / Machine Learning',
-      'Performance',
-      'TypeScript',
-      'Testing',
-      'Accessibility',
+      'Java / Spring Boot',
+      'Distributed Systems',
+      'Apache Kafka',
+      'AWS / Kubernetes',
+      'Agentic AI',
+      'LLM Evaluations',
+      'React / TypeScript',
+      'LangGraph / MCP',
+      'Advanced RAG',
     ],
     []
   );
@@ -51,32 +51,32 @@ export default function Highlights() {
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <HighlightCard
-            href="#projects"
+            href="#experience"
             accent="0"
             icon={<FiFolder />}
-            title={<CountUp7Plus reduce={reduce} />}
-            description="Full-stack, academic, and personal applications"
+            title="10M+ Daily Events"
+            description="Industrial telemetry ingestion at Honeywell"
           />
 
           <HighlightCard
             accent="1"
             icon={<FiLink />}
-            title="End-to-End Feature Development"
-            description="Frontend, backend, APIs, and database integrations"
+            title="40% Less Escalation Time"
+            description="AI-assisted dispute triage at Visa"
           />
 
           <HighlightCard
             accent="2"
             icon={<FiShield />}
-            title="Production-Oriented Engineering"
-            description="Clean architecture, testing, and maintainability"
+            title="99.99% Availability"
+            description="Distributed financial systems at JPMorgan Chase"
           />
 
           <HighlightCard
             accent="3"
             icon={<FiZap />}
-            title="Performance-Focused Systems"
-            description="Optimized APIs, queries, and user experience"
+            title="98% Categorization Accuracy"
+            description="AI-powered expense management in RoomieConnect"
           />
         </div>
 
@@ -242,45 +242,9 @@ function HighlightCard({
     <a
       href={href}
       className="block rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-      aria-label="7+ Projects Built"
+      aria-label="View engineering experience"
     >
       {content}
     </a>
-  );
-}
-
-function CountUp7Plus({ reduce }: { reduce: boolean | null }) {
-  const reduced = !!reduce;
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (reduced) {
-      setVal(7);
-      return;
-    }
-    if (!inView) return;
-    const start = performance.now();
-    const duration = 800;
-    let raf = 0;
-
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
-      // easeOutQuad
-      const eased = 1 - (1 - p) * (1 - p);
-      const next = Math.round(eased * 7);
-      setVal(next);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduced]);
-
-  return (
-    <span ref={ref}>
-      <span className="font-extrabold">{val}+</span> Projects Built
-    </span>
   );
 }

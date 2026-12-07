@@ -16,9 +16,9 @@ export default function Hero() {
 
   const phrases = useMemo(
     () => [
-      'Frontend And Backend Systems',
-      'Cloud-Ready, Scalable Applications',
-      'AI & Machine Learning–Driven Solutions',
+      'Building software that scales',
+      'Designing systems that stay reliable',
+      'Making intelligence useful',
     ],
     []
   );
@@ -74,29 +74,7 @@ export default function Hero() {
   }
 
   function AnimatedLine() {
-    const current = phrases[phraseIndex];
-    // Render each phrase with targeted highlight words.
-    if (current === phrases[0]) {
-      return (
-        <span>
-          <Word active={activeKey === 'frontend'}>Frontend</Word> And{' '}
-          <Word active={activeKey === 'backend'}>Backend</Word> Systems
-        </span>
-      );
-    }
-    if (current === phrases[1]) {
-      return (
-        <span>
-          <Word active={activeKey === 'cloud'}>Cloud</Word>-Ready, Scalable Applications
-        </span>
-      );
-    }
-    return (
-      <span>
-        <Word active={activeKey === 'ai'}>AI</Word> &amp;{' '}
-        <Word active={activeKey === 'ai'}>Machine Learning</Word>–Driven Solutions
-      </span>
-    );
+    return <span>{phrases[phraseIndex]}</span>;
   }
 
   return (
@@ -115,7 +93,7 @@ export default function Hero() {
           <div className="relative h-full w-full overflow-hidden rounded-full bg-white/60 dark:bg-black/30 backdrop-blur">
             <Image
               src="/profile.png"
-              alt="Profile photo"
+              alt="Venkata Sri Sai Surya Mandava"
               fill
               priority
               className="object-cover"
@@ -141,7 +119,7 @@ export default function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.35, duration: 0.7 }}
       >
-        I Build Reliable, High-Performance Software
+        Engineering beyond the obvious.
       </motion.h2>
 
       {/* Secondary line (animated swap + subtle keyword highlight) */}
@@ -160,16 +138,26 @@ export default function Hero() {
         </AnimatePresence>
       </div>
 
+      
+      
+
+      
+      <p className="mt-5 max-w-2xl px-4 text-base sm:text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+        I turn complex problems into dependable software,
+        connecting scalable systems, thoughtful product
+        engineering and intelligent automation.
+      </p>
+
       <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
         <MagneticButton>
           <motion.a
             href="#projects"
-            aria-label="Jump to projects section"
+            aria-label="Explore projects"
             whileHover={reduce ? undefined : { scale: 1.04 }}
             whileTap={reduce ? undefined : { scale: 0.98 }}
             className="px-8 py-3 rounded-full bg-primary text-white shadow-lg shadow-primary/40 hover:shadow-primary/60 transition-all focus:outline-none focus:ring-2 focus:ring-primary/40"
           >
-            View Projects
+            Explore My Work
           </motion.a>
         </MagneticButton>
 
@@ -196,10 +184,10 @@ export default function Hero() {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1">
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          Open to Work
+          Open to Opportunities
         </span>
         <span className="hidden sm:inline text-gray-500 dark:text-gray-400">|</span>
-        <span className="hidden sm:inline">Location: <span className="font-medium">United States</span></span>
+        <span className="hidden sm:inline">Location: <span className="font-medium">Fremont, CA · Open to Relocation</span></span>
       </motion.div>
     </section>
   );

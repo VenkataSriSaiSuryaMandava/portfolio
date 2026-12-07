@@ -8,57 +8,359 @@ import type { SkillCategory, Project, Experience, Publication, Education } from 
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: 'Programming Languages',
-    skills: [
-      { name: 'Python' },
-      { name: 'Java' },
-      { name: 'JavaScript' },
-      { name: 'TypeScript' },
-      { name: 'SQL' },
-      { name: 'C/C++' },
-    ],
+    "category": "Programming Languages",
+    "skills": [
+      {
+        "name": "Java"
+      },
+      {
+        "name": "Python"
+      },
+      {
+        "name": "TypeScript"
+      },
+      {
+        "name": "JavaScript"
+      },
+      {
+        "name": "C++"
+      },
+      {
+        "name": "SQL"
+      },
+      {
+        "name": "Go"
+      },
+      {
+        "name": "C#"
+      },
+      {
+        "name": "Bash"
+      },
+      {
+        "name": "HTML"
+      },
+      {
+        "name": "CSS"
+      }
+    ]
   },
   {
-    category: 'Frameworks & Libraries',
-    skills: [{ name: 'React' }, { name: 'Next.js' }, { name: 'Node.js' }, { name: 'Express' }, { name: 'FastAPI' }],
+    "category": "Frameworks & Libraries",
+    "skills": [
+      {
+        "name": "Spring Boot"
+      },
+      {
+        "name": "FastAPI"
+      },
+      {
+        "name": "React"
+      },
+      {
+        "name": "Next.js"
+      },
+      {
+        "name": "Node.js"
+      },
+      {
+        "name": "Express"
+      },
+      {
+        "name": ".NET Core"
+      },
+      {
+        "name": "Pydantic"
+      },
+      {
+        "name": "Zod"
+      }
+    ]
   },
   {
-    category: 'Frontend',
-    skills: [{ name: 'Tailwind CSS' }, { name: 'Framer Motion' }, { name: 'HTML5' }, { name: 'CSS3' }],
+    "category": "Backend & Distributed Systems",
+    "skills": [
+      {
+        "name": "REST APIs"
+      },
+      {
+        "name": "gRPC"
+      },
+      {
+        "name": "GraphQL"
+      },
+      {
+        "name": "WebSockets"
+      },
+      {
+        "name": "SSE"
+      },
+      {
+        "name": "Microservices"
+      },
+      {
+        "name": "Distributed Systems"
+      },
+      {
+        "name": "Event-Driven Architecture"
+      },
+      {
+        "name": "Apache Kafka"
+      },
+      {
+        "name": "Temporal"
+      },
+      {
+        "name": "Concurrency"
+      },
+      {
+        "name": "Idempotency"
+      },
+      {
+        "name": "Fault Tolerance"
+      },
+      {
+        "name": "System Design"
+      }
+    ]
   },
   {
-    category: 'Backend',
-    skills: [{ name: 'REST APIs' }, { name: 'Authentication (JWT/OAuth)' }, { name: 'Microservices' }, { name: 'System Design' }],
+    "category": "Agentic AI & Machine Learning",
+    "skills": [
+      {
+        "name": "LangGraph"
+      },
+      {
+        "name": "LangChain"
+      },
+      {
+        "name": "MCP"
+      },
+      {
+        "name": "OpenAI APIs"
+      },
+      {
+        "name": "Claude APIs"
+      },
+      {
+        "name": "Gemini APIs"
+      },
+      {
+        "name": "Multi-Agent Systems"
+      },
+      {
+        "name": "Tool Calling"
+      },
+      {
+        "name": "Advanced RAG"
+      },
+      {
+        "name": "PyTorch"
+      },
+      {
+        "name": "Transformers"
+      },
+      {
+        "name": "TensorFlow"
+      }
+    ]
   },
   {
-    category: 'Databases',
-    skills: [{ name: 'PostgreSQL' }, { name: 'MongoDB' }, { name: 'MySQL' }, { name: 'Redis' }],
+    "category": "AI Evaluation & Security",
+    "skills": [
+      {
+        "name": "LangSmith"
+      },
+      {
+        "name": "DeepEval"
+      },
+      {
+        "name": "Promptfoo"
+      },
+      {
+        "name": "RAGAS"
+      },
+      {
+        "name": "AI Guardrails"
+      },
+      {
+        "name": "Structured Outputs"
+      },
+      {
+        "name": "Human-in-the-Loop"
+      },
+      {
+        "name": "LLM Security"
+      }
+    ]
   },
   {
-    category: 'Tools & Platforms',
-    skills: [{ name: 'Git/GitHub' }, { name: 'Docker' }, { name: 'Linux' }, { name: 'VS Code' }],
+    "category": "Databases & Data Infrastructure",
+    "skills": [
+      {
+        "name": "PostgreSQL"
+      },
+      {
+        "name": "pgvector"
+      },
+      {
+        "name": "Oracle"
+      },
+      {
+        "name": "Redis"
+      },
+      {
+        "name": "Semantic Caching"
+      },
+      {
+        "name": "MongoDB"
+      },
+      {
+        "name": "MySQL"
+      },
+      {
+        "name": "DynamoDB"
+      },
+      {
+        "name": "Pinecone"
+      },
+      {
+        "name": "FAISS"
+      },
+      {
+        "name": "Elasticsearch"
+      },
+      {
+        "name": "SQLite"
+      }
+    ]
   },
   {
-    category: 'Testing & Quality',
-    skills: [
-      { name: 'Jest' },
-      { name: 'React Testing Library' },
-      { name: 'Cypress' },
-      { name: 'Unit Testing' },
-    ],
+    "category": "Cloud & DevOps",
+    "skills": [
+      {
+        "name": "AWS"
+      },
+      {
+        "name": "EC2"
+      },
+      {
+        "name": "EKS"
+      },
+      {
+        "name": "S3"
+      },
+      {
+        "name": "Lambda"
+      },
+      {
+        "name": "MSK"
+      },
+      {
+        "name": "Azure"
+      },
+      {
+        "name": "GCP"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Kubernetes"
+      },
+      {
+        "name": "CI/CD"
+      },
+      {
+        "name": "GitHub Actions"
+      },
+      {
+        "name": "Linux"
+      }
+    ]
   },
   {
-    category: 'Cloud & DevOps',
-    skills: [{ name: 'AWS' }, { name: 'GCP' }, { name: 'Azure' }, { name: 'Kubernetes' }],
+    "category": "Observability & Testing",
+    "skills": [
+      {
+        "name": "OpenTelemetry"
+      },
+      {
+        "name": "Prometheus"
+      },
+      {
+        "name": "Grafana"
+      },
+      {
+        "name": "CloudWatch"
+      },
+      {
+        "name": "Jest"
+      },
+      {
+        "name": "JUnit"
+      },
+      {
+        "name": "Mockito"
+      },
+      {
+        "name": "Pytest"
+      },
+      {
+        "name": "Unit Testing"
+      },
+      {
+        "name": "Integration Testing"
+      },
+      {
+        "name": "Regression Testing"
+      },
+      {
+        "name": "Code Reviews"
+      }
+    ]
   },
   {
-    category: 'AI / ML',
-    skills: [{ name: 'Machine Learning' }, { name: 'Deep Learning' }, { name: 'PyTorch' }, { name: 'TensorFlow' }, { name: 'NLP' }],
-  },
-  {
-    category: 'Core Concepts',
-    skills: [{ name: 'Data Structures & Algorithms' }, { name: 'OOP' }, { name: 'Operating Systems' }, { name: 'DBMS' }, { name: 'Computer Networks' }],
-  },
+    "category": "Security & Developer Tools",
+    "skills": [
+      {
+        "name": "OAuth2"
+      },
+      {
+        "name": "JWT"
+      },
+      {
+        "name": "mTLS"
+      },
+      {
+        "name": "RBAC"
+      },
+      {
+        "name": "Git"
+      },
+      {
+        "name": "GitHub"
+      },
+      {
+        "name": "Cursor"
+      },
+      {
+        "name": "Claude Code"
+      },
+      {
+        "name": "Codex"
+      },
+      {
+        "name": "GitHub Copilot"
+      },
+      {
+        "name": "Postman"
+      },
+      {
+        "name": "SonarQube"
+      }
+    ]
+  }
 ];
 
 /**
@@ -103,8 +405,75 @@ export const skillMeta: Record<string, { level?: 'Core' | 'Proficient' | 'Workin
 
 export const projects: Project[] = [
   {
+    "title": "Aegis AI — Personal Agent",
+    "tagline": "Privacy-first personal AI agent with persistent context and permissioned tools.",
+    "description": "A personal AI agent designed to centralize fragmented career and productivity workflows through persistent context, controlled tool execution and intelligent automation.",
+    "highlights": [
+      "Designed a full-stack architecture using Next.js, TypeScript, FastAPI, SQLite and Gemini APIs.",
+      "Implemented stateful agent orchestration, persistent context and MCP-enabled tool calling.",
+      "Designed granular permission controls for access to personal context and agent actions.",
+      "Evaluated agent reliability using LangSmith and DeepEval.",
+      "Reduced repetitive task execution time by 40% and improved information retrieval speed by 25%."
+    ],
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Python",
+      "SQLite",
+      "Gemini",
+      "MCP",
+      "LangSmith",
+      "DeepEval"
+    ],
+    "github": "https://github.com/VenkataSriSaiSuryaMandava/Personal-Agent"
+  },
+  {
+    "title": "Dispute Triage Lab",
+    "tagline": "Deterministic payment dispute analysis with explainable decisions and audit trails.",
+    "description": "An independent engineering project exploring evidence-driven payment dispute triage using synthetic USD transactions and deterministic decision rules.",
+    "highlights": [
+      "Implemented a deterministic case engine without external LLM or network dependencies.",
+      "Built an interactive workflow for reviewing dispute evidence, identifying missing information and inspecting decision traces.",
+      "Benchmarked 10,000 local engine calls, reporting approximately 0.016ms P99 execution time.",
+      "Validated decision behavior, scoped inputs and monetary calculations through automated unit tests.",
+      "Designed auditable decision workflows that make individual outcomes explainable and reproducible."
+    ],
+    "tech": [
+      "Python",
+      "Payment Systems",
+      "Decision Engine",
+      "Unit Testing",
+      "Benchmarking",
+      "Auditability"
+    ],
+    "github": "https://github.com/VenkataSriSaiSuryaMandava/Dispute-Triage-Lab"
+  },
+  {
+    "title": "Saayam For All — Open Source",
+    "tagline": "GenAI-assisted volunteer skills matching and accessible nonprofit software.",
+    "description": "Open-source engineering contributions to a nonprofit platform connecting volunteers with people requesting assistance.",
+    "highlights": [
+      "Implemented GenAI-assisted volunteer skill selection with hierarchical categories, deduplication and fallback handling.",
+      "Updated internationalization resources across 12 languages.",
+      "Contributed improvements to registration, password reset and beneficiary-facing workflows.",
+      "Validated the GenAI skills implementation with 1,303 passing tests across 98 test suites.",
+      "Participated in pull request reviews, regression testing and collaborative feature delivery."
+    ],
+    "tech": [
+      "React",
+      "JavaScript",
+      "GenAI",
+      "REST APIs",
+      "Jest",
+      "i18n",
+      "GitHub Actions"
+    ],
+    "github": "https://github.com/saayam-for-all/webapp/pull/2043"
+  },
+  {
     title: 'RoomieConnect',
-    tagline: 'Splitwise-style expense sharing with ledger-backed balances and secure settle-up.',
+    tagline: 'Full-stack expense management with ledger-backed balances and secure Stripe settlements.',
     description:
       'A production-grade full-stack web app for roommates and small groups to track shared expenses, split costs fairly, and settle balances with a clear activity trail.',
     highlights: [
@@ -213,97 +582,120 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    role: 'AI/ML R&D and Product Intern (Team Lead)',
-    company: 'Crypt0nest.io',
-    period: 'June 2025 – August 2025',
-    location: 'Austin, Texas, United States · Remote',
-    theme: 'ml',
-    details: [
-      'Spearheaded the ML research track across multiple squads, architecting the delivery framework for a large-scale crypto-prediction pipeline and coordinating end-to-end model experimentation.',
-      'Architected a scalable ingestion engine that expanded asset coverage by 150% (100 → 250+), integrating cross-domain signals from market (CoinGecko), sentiment (LunarCrush), and on-chain (DeFiLlama) data.',
-      'Engineered a unified training and backtesting framework that increased prediction stability by ~22%, consistently achieving backtest results with a Sharpe Ratio > 2.0.',
-      'Orchestrated a robust MLOps ecosystem using Docker, Kubernetes, and GitHub Actions, automating repeatable workflows that accelerated iteration cycles by ~40%.',
-      'Designed and deployed auto-scaling inference clusters on AWS/GCP, supporting 10K+ daily predictions while maintaining a strict <200ms latency threshold.',
-      'Pioneered agentic research utilities by integrating Hugging Face and LangChain, reducing exploratory analysis time by ~30% and streamlining feature validation.',
-      'Directed production reliability by implementing automated health checks and rollbacks, significantly reducing system downtime and ensuring high-fidelity model performance.',
+    "role": "AI Software Engineer",
+    "company": "Visa Inc.",
+    "period": "February 2026 – Present",
+    "location": "San Jose, California, United States",
+    "theme": "swe",
+    "details": [
+      "Architected payment authorization microservices using Java, Spring Boot 3, JDK 17 and gRPC, integrating LangGraph agents and MCP tool calling into dispute intake workflows to automate transaction analysis, case triage and exception routing, reducing manual escalation time by 40%.",
+      "Built event-driven transaction pipelines using Apache Kafka and AWS EKS, orchestrating asynchronous ISO 8583 processing with Lambda and Temporal to support idempotent execution, fault recovery and secure network tokenization while maintaining sub-120ms P99 latency.",
+      "Evaluated agent trajectories and tool-call accuracy using LangSmith and DeepEval, validated AI-generated code through automated tests and code reviews, and implemented CloudWatch anomaly detection to reduce production regressions by 25%."
     ],
-    skills: [
-      'Python',
-      'Machine Learning',
-      'Feature Engineering',
-      'Data Pipelines',
-      'CoinGecko',
-      'LunarCrush',
-      'DeFiLlama',
-      'Docker',
-      'Kubernetes',
-      'MLflow',
-      'GitHub Actions',
-      'AWS',
-      'GCP',
-      'LangChain',
-      'Hugging Face',
-    ],
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "JDK 17",
+      "gRPC",
+      "Apache Kafka",
+      "AWS EKS",
+      "AWS Lambda",
+      "Temporal",
+      "ISO 8583",
+      "LangGraph",
+      "MCP",
+      "LangSmith",
+      "DeepEval",
+      "CloudWatch",
+      "Distributed Systems"
+    ]
   },
   {
-    role: 'Software Engineer',
-    company: 'I & T Labs',
-    period: 'May 2023 – July 2024',
-    location: 'Vijayawada, Andhra Pradesh, India · On-site',
-    theme: 'fullstack',
-    details: [
-      'Architected and launched a mission-critical Academic Performance Indicator (API) platform for 500+ staff, automating complex scoring to eliminate ~70% of manual administrative overhead.',
-      'Spearheaded a robust security layer using RBAC and JWT-based authentication, reducing unauthorized data access errors by ~60% while ensuring enterprise-grade data privacy.',
-      'Engineered high-performance RESTful APIs with optimized MySQL data models, enforcing strict validation patterns and a clean separation of concerns for long-term maintainability. ',
-      'Orchestrated database performance tuning and Redis caching strategies, achieving a 3× increase in load speeds and maintaining 99.9% uptime for 1,000+ concurrent users. ',
-      'Directed the delivery of executive-level reporting dashboards via Power BI and Grafana, accelerating administrative decision-making cycles by ~40% through real-time metric visualization.',
-      'Led a strategic migration to serverless AWS Lambda functions and containerized deployments, optimizing resource allocation and reducing total infrastructure costs by ~25%. ',
+    "role": "AI/ML R&D and Product Intern",
+    "company": "Honeywell",
+    "period": "June 2025 – August 2025",
+    "location": "Texas, United States",
+    "theme": "ml",
+    "details": [
+      "Architected concurrent telemetry ingestion microservices using C++ POSIX threads and Python FastAPI with AsyncIO, normalizing industrial IoT sensor streams across MQTT and OPC UA to process 10M+ daily events.",
+      "Engineered a multi-agent diagnostic engine using LangGraph and Claude/OpenAI APIs, integrating MCP-enabled tool calling, context management and advanced RAG over vector-indexed telemetry logs to accelerate root-cause triage by 35%.",
+      "Deployed distributed AI inference microservices using Docker, AWS EKS and S3, integrating Redis semantic caching and OpenTelemetry tracing while validating AI-generated code through peer reviews and regression testing, maintaining sub-90ms P99 latency at 99.9% availability."
     ],
-    skills: [
-      'React',
-      'JavaScript',
-      'Node.js',
-      'REST APIs',
-      'JWT',
-      'RBAC',
-      'MySQL',
-      'Redis',
-      'AWS Lambda',
-      'Docker',
-      'Power BI',
-      'Grafana',
-    ],
+    "skills": [
+      "C++",
+      "Python",
+      "POSIX Threads",
+      "FastAPI",
+      "AsyncIO",
+      "MQTT",
+      "OPC UA",
+      "Industrial IoT",
+      "LangGraph",
+      "MCP",
+      "Advanced RAG",
+      "OpenAI",
+      "Claude",
+      "Docker",
+      "AWS EKS",
+      "Redis",
+      "OpenTelemetry"
+    ]
   },
   {
-    role: 'Software Engineer',
-    company: 'Codegnan',
-    period: 'August 2022 – April 2023',
-    location: 'Vijayawada, Andhra Pradesh, India · On-site',
-    theme: 'swe',
-    details: [
-      'Spearheaded the architecture of a MERN-stack social platform serving 5K+ users, driving a ~30% increase in engagement through real-time WebSocket notifications and optimized multimedia delivery.',
-      'Architected a high-security authentication layer using OAuth2 and JWT with session hardening, reducing login-related vulnerabilities and user friction by ~45%.',
-      'Engineered scalable REST and GraphQL APIs coupled with Redis caching, achieving a ~35% improvement in response latency during peak traffic periods.',
-      'Orchestrated automated CI/CD pipelines using Docker and Kubernetes, accelerating release cycles by ~40% while maintaining a 99.5% service uptime.',
-      'Pioneered an observability framework utilizing ELK Stack and Grafana, reducing system recovery time (MTTR) by ~50% through real-time incident detection and dashboarding.',
+    "role": "Software Engineer",
+    "company": "JPMorgan Chase & Co.",
+    "period": "December 2023 – April 2024",
+    "location": "India",
+    "theme": "swe",
+    "details": [
+      "Engineered resilient, high-throughput Java and Spring Boot microservices with REST APIs, OAuth2, JWT and mTLS to securely process 1.5M+ daily financial transactions across distributed banking systems.",
+      "Architected event-driven transaction pipelines using Apache Kafka, Docker, AWS EKS and MSK, optimizing consumer partition rebalancing, idempotent processing and Avro schemas to sustain 10,000+ messages per second with sub-80ms processing latency.",
+      "Optimized PostgreSQL and Oracle query execution through composite indexes, Redis caching and connection pooling, validating changes through automated CI/CD tests to sustain 99.99% availability and reduce query execution time by 35%."
     ],
-    skills: [
-      'React',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'GraphQL',
-      'Redis',
-      'WebSockets',
-      'OAuth2',
-      'JWT',
-      'Docker',
-      'Kubernetes',
-      'GitHub Actions',
-      'ELK Stack',
-      'Grafana',
-    ],
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "OAuth2",
+      "JWT",
+      "mTLS",
+      "Apache Kafka",
+      "Avro",
+      "AWS EKS",
+      "AWS MSK",
+      "Docker",
+      "PostgreSQL",
+      "Oracle",
+      "Redis",
+      "CI/CD"
+    ]
   },
+  {
+    "role": "Software Engineer",
+    "company": "Codegnan IT Solutions Pvt Ltd",
+    "period": "May 2023 – July 2023",
+    "location": "India",
+    "theme": "fullstack",
+    "details": [
+      "Designed and delivered a full-stack social platform using TypeScript, React, Node.js, Express and MongoDB, integrating bidirectional WebSocket messaging to support low-latency communication for 10,000+ active users.",
+      "Containerized backend services using Docker, standardized JSON REST API contracts and automated unit and integration testing using Jest within CI/CD pipelines to prevent frontend-backend regressions and stabilize weekly releases.",
+      "Optimized Node.js event loops and asynchronous request handling under concurrent chat traffic while securing 50+ REST endpoints through JWT authentication, role-based authorization and request validation."
+    ],
+    "skills": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "WebSockets",
+      "REST APIs",
+      "Docker",
+      "Jest",
+      "JWT",
+      "RBAC",
+      "CI/CD"
+    ]
+  }
 ];
 
 export const publications: Publication[] = [
@@ -346,7 +738,7 @@ export const education: Education[] = [
     institution: 'University at Buffalo',
     start: 'August 2024',
     end: 'January 2026',
-    cgpa: '3.76/4 CGPA',
+    cgpa: '3.76/4.0',
     location: 'Buffalo, NY',
     logo: '/education/university-at-buffalo.png',
     coursework: [
@@ -368,7 +760,7 @@ export const education: Education[] = [
     institution: 'Velagapudi Ramakrishna Siddhartha Engineering College',
     start: 'August 2020',
     end: 'April 2024',
-    cgpa: '8.78/10 CGPA',
+    cgpa: '8.78/10',
     location: 'India',
     logo: '/education/siddhartha-engineering-college.png',
     coursework: [

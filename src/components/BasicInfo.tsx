@@ -4,14 +4,14 @@ import SectionHeading from '@/components/SectionHeading';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from 'react-icons/fa';
-import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
 import SectionReveal from '@/components/ui/SectionReveal';
 
 const CONTACT = {
   email: 'mandavavenkatasrisaisurya@gmail.com',
   phone: '7169085504',
-  locationCity: 'Buffalo, New York',
+  locationCity: 'Fremont, California (Open to Relocation)',
   locationCountry: 'United States',
   github: 'https://github.com/VenkataSriSaiSuryaMandava',
   linkedin: 'https://www.linkedin.com/in/venkatasrisaisuryamandava/',
@@ -114,12 +114,11 @@ export default function BasicInfo() {
             className="card-surface card-hover p-6"
           >
             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Quick Links</h3>
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">GitHub, LinkedIn, Instagram, Email</p>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">GitHub, LinkedIn, Email</p>
 
             <div className="mt-5 grid gap-3">
               <QuickLink href={CONTACT.github} label="GitHub" icon={<FaGithub className="text-xl" />} />
               <QuickLink href={CONTACT.linkedin} label="LinkedIn" icon={<FaLinkedin className="text-xl" />} />
-              <QuickLink href={CONTACT.instagram} label="Instagram" icon={<FaInstagram className="text-xl" />} />
               <QuickLink href={`mailto:${CONTACT.email}`} label="Email" icon={<SiGmail className="text-xl" />} newTab={false} />
             </div>
 

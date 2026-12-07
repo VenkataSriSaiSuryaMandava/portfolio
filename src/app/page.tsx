@@ -27,12 +27,12 @@ export default function Home() {
         <BasicInfo />
         <About />
         <Highlights />
-        <Skills />
-        <Projects />
         <Experience />
+        <Projects />
+        <Skills />
         <Certifications />
-        <Publications />
         <Education />
+        <Publications />
         <ResumeSection />
         <Contact />
 

@@ -11,7 +11,7 @@ import SectionHeading from '@/components/SectionHeading';
 export default function About() {
   return (
     <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <SectionHeading title="About Me" subtitle="How I think, what I build, and why it matters" />
+      <SectionHeading title="About Me" subtitle="My background, interests and approach to engineering" />
       <motion.div
         className="mx-auto mt-8 max-w-[70ch] rounded-3xl p-[1px] bg-gradient-to-r from-primary/25 via-sky-300/15 to-violet-300/15 shadow-lg shadow-black/5 dark:shadow-black/30"
         initial={{ opacity: 0, y: 14 }}
@@ -22,19 +22,20 @@ export default function About() {
       >
         <div className="rounded-3xl bg-white/45 dark:bg-black/25 backdrop-blur-xl p-6 sm:p-8">
           <p className="text-center text-lg leading-[1.75] text-gray-800 dark:text-gray-200">
-            What interests me most about engineering is the
-            work beneath the surface: how systems behave under
-            pressure, how failures are handled, and how small
-            design decisions shape the reliability of an entire
-            product. My experience spans financial infrastructure,
-            industrial intelligence and full-stack software.
-            I enjoy connecting these disciplines with applied AI,
-            not simply adding intelligence to applications, but
-            making it useful, predictable and dependable.
-            Beyond my professional work, I build personal tools,
-            explore new technologies and contribute to open-source
-            projects. I believe good engineering is measured by
-            the problems it solves, not just the technologies it uses.
+            I'm an AI and Software Engineer with a background in
+            distributed systems, full-stack development and applied
+            artificial intelligence. My experience at Visa, Honeywell,
+            JPMorgan Chase and Codegnan spans payment infrastructure,
+            industrial intelligence and scalable software applications.
+            I've worked on systems processing millions of daily
+            transactions and telemetry events, built intelligent
+            diagnostic workflows, and optimized distributed services
+            for performance and reliability. I'm particularly interested
+            in agentic AI, system design and building intelligent
+            applications that remain dependable in real-world environments.
+            Beyond my professional work, I enjoy developing personal
+            projects, exploring emerging technologies and solving
+            challenging engineering problems.
           </p>
         </div>
       </motion.div>

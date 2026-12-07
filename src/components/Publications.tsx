@@ -28,7 +28,7 @@ export default function Publications() {
       <SectionReveal>
         <SectionHeading
           title="Publications"
-          subtitle="Peer-reviewed papers and technical writing"
+          subtitle="Peer-reviewed research and technical contributions"
         />
       </SectionReveal>
 

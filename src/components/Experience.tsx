@@ -37,7 +37,7 @@ export default function Experience() {
   return (
     <section id="experience" className="py-20 scroll-mt-28">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading title="Experience" subtitle="Work that shows scope, ownership, and outcomes" />
+        <SectionHeading title="Experience" subtitle="Professional experience and engineering achievements" />
 
         <div className="mt-10 space-y-6">
           {experiences.map((exp, idx) => {

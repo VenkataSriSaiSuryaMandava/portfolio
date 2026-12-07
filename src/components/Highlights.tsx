@@ -46,12 +46,12 @@ export default function Highlights() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
         >
-          A snapshot of the work I’ve built and the impact I’ve delivered
+          Measurable impact across software engineering and applied AI
         </motion.p>
 
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <HighlightCard
-            href="#experience"
+
             accent="0"
             icon={<FiFolder />}
             title="10M+ Daily Events"
@@ -75,8 +75,8 @@ export default function Highlights() {
           <HighlightCard
             accent="3"
             icon={<FiZap />}
-            title="98% Categorization Accuracy"
-            description="AI-powered expense management in RoomieConnect"
+            title="1.5M+ Daily Transactions"
+            description="Financial infrastructure at JPMorgan Chase"
           />
         </div>
 

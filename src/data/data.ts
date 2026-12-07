@@ -450,28 +450,6 @@ export const projects: Project[] = [
     "github": "https://github.com/VenkataSriSaiSuryaMandava/Dispute-Triage-Lab"
   },
   {
-    "title": "Saayam For All — Open Source",
-    "tagline": "GenAI-assisted volunteer skills matching and accessible nonprofit software.",
-    "description": "Open-source engineering contributions to a nonprofit platform connecting volunteers with people requesting assistance.",
-    "highlights": [
-      "Implemented GenAI-assisted volunteer skill selection with hierarchical categories, deduplication and fallback handling.",
-      "Updated internationalization resources across 12 languages.",
-      "Contributed improvements to registration, password reset and beneficiary-facing workflows.",
-      "Validated the GenAI skills implementation with 1,303 passing tests across 98 test suites.",
-      "Participated in pull request reviews, regression testing and collaborative feature delivery."
-    ],
-    "tech": [
-      "React",
-      "JavaScript",
-      "GenAI",
-      "REST APIs",
-      "Jest",
-      "i18n",
-      "GitHub Actions"
-    ],
-    "github": "https://github.com/saayam-for-all/webapp/pull/2043"
-  },
-  {
     title: 'RoomieConnect',
     tagline: 'Full-stack expense management with ledger-backed balances and secure Stripe settlements.',
     description:

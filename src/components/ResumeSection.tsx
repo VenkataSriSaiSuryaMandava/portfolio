@@ -16,7 +16,7 @@ export default function ResumeSection() {
       className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
     >
       <SectionReveal>
-        <SectionHeading title="Resume" subtitle="Preview & Download" />
+        <SectionHeading title="Resume" subtitle="View or download my professional resume" />
       </SectionReveal>
 
       <SectionReveal>

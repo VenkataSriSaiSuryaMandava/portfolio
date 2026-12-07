@@ -15,7 +15,7 @@ export default function Education() {
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeading
           title="Education"
-          subtitle="Academic foundation & focus areas"
+          subtitle="Academic background and relevant coursework"
         />
 
         <div className="mt-10 space-y-6">

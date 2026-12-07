@@ -94,7 +94,7 @@ export default function Contact() {
       <SectionReveal>
         <SectionHeading
           title="Get In Touch"
-          subtitle="Let’s build something together"
+          subtitle="Open to engineering opportunities and professional connections"
         />
       </SectionReveal>
 

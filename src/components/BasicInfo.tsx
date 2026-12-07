@@ -42,7 +42,7 @@ export default function BasicInfo() {
         className="pointer-events-none absolute inset-x-0 -top-10 h-40 bg-gradient-to-b from-transparent via-white/80 to-transparent dark:via-black/40 blur-2xl opacity-80"
       />
       <SectionReveal>
-        <SectionHeading title="Basic Information" subtitle="Who I am & how to reach me" />
+        <SectionHeading title="Basic Information" subtitle="Professional profile and contact information" />
       </SectionReveal>
 
       <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">

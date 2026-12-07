@@ -117,15 +117,15 @@ export default function Skills() {
       <SectionReveal>
         <SectionHeading
           title="Technical Skills"
-          subtitle="A modern software engineering stack across frontend, backend, cloud, AI/ML, and core CS fundamentals."
+          subtitle="Technologies, frameworks and engineering capabilities"
         />
       </SectionReveal>
 
-      <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {skillCategories.map((category, idx) => (
-          <SectionReveal key={category.category} delay={idx * 0.05}>
-            <TiltCard className="rounded-3xl">
-              <div data-accent={(idx % 6).toString()} className="card-surface card-hover p-6">
+          <SectionReveal key={category.category} delay={idx * 0.05} className="h-full">
+            <TiltCard className="rounded-3xl h-full">
+              <div data-accent={(idx % 6).toString()} className="card-surface card-hover p-6 h-full">
                 {/* Category Header */}
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -139,7 +139,7 @@ export default function Skills() {
                 </div>
 
                 {/* Skills Grid (clean cards, no progress bars) */}
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {category.skills.map((skill) => {
                     const Icon = iconForSkill(skill.name);
 

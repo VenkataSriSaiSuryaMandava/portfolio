@@ -25,7 +25,7 @@ export default function Projects() {
       <SectionReveal>
         <SectionHeading
           title="Projects"
-          subtitle="Ideas turned into working systems, with a focus on real problems, engineering decisions and measurable outcomes."
+          subtitle="Selected projects across software engineering, AI and distributed systems"
         />
       </SectionReveal>
 

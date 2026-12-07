@@ -43,7 +43,7 @@ export default function Certifications() {
       <SectionReveal>
         <SectionHeading
           title="Licenses & Certifications"
-          subtitle="Industry-recognized credentials that validate hands-on skills and real-world knowledge."
+          subtitle="Professional credentials and technical certifications"
         />
       </SectionReveal>
 

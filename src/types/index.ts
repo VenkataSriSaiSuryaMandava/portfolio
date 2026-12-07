@@ -1,6 +1,6 @@
 export interface Skill {
   name: string;
-  icon?: JSX.Element;
+  icon?: React.JSX.Element;
   /** Optional confidence label for the skill (no percentages). */
   level?: 'Core' | 'Proficient' | 'Working';
   /** Whether the skill is used in projects (for UI indicator). */

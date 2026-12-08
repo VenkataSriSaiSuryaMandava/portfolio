@@ -1,0 +1,19 @@
+.pulse { animation: pulse 3s ease-in-out infinite; }
+.flow { animation: flow 2s linear infinite; }
+.trace { stroke-dasharray: 520; animation: trace 5s ease-in-out infinite; }
+@keyframes pulse { 0%,100% {opacity:.45} 50% {opacity:1} }
+@keyframes flow { to {stroke-dashoffset:-22} }
+@keyframes trace { 0% {stroke-dashoffset:520} 65%,100% {stroke-dashoffset:0} }
+@media (prefers-reduced-motion: reduce) { .pulse,.flow,.trace {animation:none} }
+.folder { display:block; outline-offset:5px; }
+.paper { transition: transform .45s ease; }
+.folder:hover .paper,.folder:focus-visible .paper { transform:translateY(-22px) rotate(-3deg); transform-origin:center; }
+.car { animation:drive 7s ease-in-out infinite; }
+.hotspot { animation:heat 3s ease-in-out infinite; }
+.scan { animation:scan 5s ease-in-out infinite; }
+.cursor { animation:cursor 6s ease-in-out infinite; }
+@keyframes drive { 0%,100%{transform:translateX(0)} 70%{transform:translateX(390px)} }
+@keyframes heat { 0%,100%{opacity:.5} 50%{opacity:1} }
+@keyframes scan { 0%,100%{transform:translateY(0)} 50%{transform:translateY(245px)} }
+@keyframes cursor { 0%,100%{transform:translate(0,0)} 30%{transform:translate(80px,45px)} 60%{transform:translate(120px,145px)} }
+@media(prefers-reduced-motion:reduce){.car,.hotspot,.scan,.cursor{animation:none}.paper{transition:none}.folder:hover .paper,.folder:focus-visible .paper{transform:none}}

@@ -1,4 +1,5 @@
 "use client";
+import AboutStreaming from "./ui/AboutStreaming";
 
 import { motion, useReducedMotion } from "framer-motion";
 import { DeveloperWorkspace } from "@/components/ui/WorkspaceIllustrations";
@@ -9,12 +10,12 @@ export default function About() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-6xl px-5 py-24
+      className="mx-auto max-w-7xl px-5 py-24
                  sm:px-8 lg:px-10"
     >
       <div className="grid grid-cols-1 items-start
-                      gap-8 lg:grid-cols-[1fr_1.65fr]
-                      lg:gap-14">
+                      gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.8fr)]
+                      lg:gap-10">
 
         {/* Left-aligned heading */}
 
@@ -53,11 +54,11 @@ export default function About() {
           transition={{ duration: reduce ? 0 : 0.6 }}
           data-accent="1"
           className="card-surface w-full min-w-0
-                     p-6 sm:p-8 lg:p-9"
+                     p-6 sm:p-8 lg:p-8"
         >
 
-          <div className="space-y-5 text-left
-                          text-base leading-[1.85]
+          <div className="space-y-4 text-left
+                          text-base leading-[1.7]
                           text-gray-800 dark:text-gray-200
                           lg:text-justify">
 
@@ -77,6 +78,7 @@ export default function About() {
         </motion.div>
 
       </div>
+    <AboutStreaming />
     </section>
   );
 }

@@ -1,115 +1,17 @@
 "use client";
-
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
-import SectionReveal from "@/components/ui/SectionReveal";
-import MagneticButton from "@/components/ui/MagneticButton";
-
-export default function ResumeSection() {
-  const reduce = useReducedMotion();
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <section
-      id="resume"
-      className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-    >
-      <SectionReveal>
-        <SectionHeading title="Resume" subtitle="View or download my professional resume" />
-      </SectionReveal>
-
-      <SectionReveal>
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: reduce ? 0 : 0.7, ease: "easeOut" }}
-          className="relative mt-14"
-        >
-          {/* Glow Border */}
-          <div className="absolute -inset-[1px] rounded-3xl bg-gradient-to-r from-primary/40 via-indigo-500/30 to-cyan-400/30 blur-xl opacity-70" />
-
-          {/* Card */}
-          <div className="relative rounded-3xl bg-white/70 dark:bg-black/60 backdrop-blur-xl border border-gray-200/60 dark:border-gray-800/60 shadow-2xl p-6 sm:p-10">
-            {/* Top Content */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-              {/* Left */}
-              <div className="lg:col-span-2">
-                <h3 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-gray-100">
-                  My Professional Resume
-                </h3>
-                <p className="mt-3 text-gray-600 dark:text-gray-400 max-w-xl">
-                  A concise overview of my experience, projects, skills, and
-                  impact — optimized for software engineering and AI/ML roles.
-                </p>
-              </div>
-
-              {/* Right – Actions */}
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 sm:justify-end">
-                <MagneticButton>
-                  <motion.button
-                    type="button"
-                    onClick={() => setIsOpen((v) => !v)}
-                    whileHover={reduce ? undefined : { scale: 1.03 }}
-                    whileTap={reduce ? undefined : { scale: 0.97 }}
-                    className={`w-full inline-flex items-center justify-center px-6 py-3 rounded-full
-                      border transition-all
-                      ${
-                        isOpen
-                          ? "border-primary text-primary bg-primary/10"
-                          : "border-gray-300 dark:border-gray-700 text-gray-900 dark:text-gray-100"
-                      }
-                      hover:bg-gray-100 dark:hover:bg-gray-800
-                      focus:outline-none focus:ring-2 focus:ring-primary/40`}
-                  >
-                    {isOpen ? "Hide Preview" : "Preview Resume"}
-                  </motion.button>
-                </MagneticButton>
-
-                <MagneticButton>
-                  <motion.a
-                    href="/resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={reduce ? undefined : { scale: 1.05 }}
-                    whileTap={reduce ? undefined : { scale: 0.97 }}
-                    className="w-full inline-flex items-center justify-center px-6 py-3 rounded-full
-                               bg-primary text-white font-medium
-                               shadow-lg shadow-primary/30
-                               hover:shadow-primary/50
-                               focus:outline-none focus:ring-2 focus:ring-primary/40"
-                  >
-                    Download Resume
-                  </motion.a>
-                </MagneticButton>
-              </div>
-            </div>
-
-            {/* Preview */}
-            <motion.div
-              initial={false}
-              animate={{
-                height: isOpen ? "auto" : 0,
-                opacity: isOpen ? 1 : 0,
-              }}
-              transition={{ duration: reduce ? 0 : 0.5, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              {isOpen && (
-                <div className="mt-8 w-full rounded-2xl border border-gray-200/60 dark:border-gray-800/60 bg-white/60 dark:bg-black/30 overflow-hidden">
-                  <iframe
-                    src="/resume.pdf"
-                    className="w-full h-[520px] md:h-[720px]"
-                    title="Resume preview"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-            </motion.div>
-          </div>
-        </motion.div>
-      </SectionReveal>
-    </section>
-  );
+import { FiDownload, FiExternalLink } from "react-icons/fi";
+import styles from "./ui/ProjectDashboard.module.css";
+export default function ResumeSection(){
+ return <section id="resume" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+ <SectionHeading title="Resume" subtitle="Professional experience, engineering projects and technical expertise." />
+ <div className="card-surface mx-auto mt-10 grid max-w-5xl items-center gap-8 p-6 sm:p-10 md:grid-cols-2">
+ <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Preview resume PDF" className={styles.folder}>
+ <svg viewBox="0 0 360 300" className="mx-auto w-full max-w-sm" aria-hidden="true">
+ <path d="M32 85V52Q32 39 45 39H147L172 64H315Q328 64 328 77V262H32Z" fill="#c4b5fd"/>
+ <g className={styles.paper}><rect x="92" y="28" width="184" height="216" rx="5" fill="white" stroke="#d8dce5"/><text x="184" y="50" textAnchor="middle" fontSize="11" fontWeight="700" fill="#334155">RESUME</text><text x="184" y="65" textAnchor="middle" fontSize="7" fill="#475569">VENKATA SRI SAI SURYA MANDAVA</text>{[0,1,2,3].map(i=><g key={i}><rect x="108" y={81+i*35} width="62" height="5" rx="2" fill="#475569"/>{[0,1,2].map(j=><rect key={j} x="108" y={91+i*35+j*7} width={j===2?105:151} height="3" rx="1.5" fill="#cbd5e1"/>)}</g>)}</g>
+ <path d="M22 126Q20 114 34 114H331Q344 114 342 127L324 267Q323 278 311 278H49Q37 278 35 267Z" fill="#6d5bb8"/><path d="M32 120H332" stroke="#a99bdd" strokeWidth="3"/><text x="180" y="190" textAnchor="middle" fontSize="24" fontWeight="700" fill="white">Resume</text><text x="180" y="214" textAnchor="middle" fontSize="11" fill="#f0eaff">PROFESSIONAL PROFILE</text>
+ </svg></a>
+ <div><p className="text-xs font-semibold uppercase tracking-widest text-primary">Professional document</p><h3 className="mt-3 text-3xl font-bold tracking-tight">My Resume</h3><p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-300">Explore my professional experience, technical skills, education and engineering projects in one document.</p><div className="mt-7 flex flex-col gap-3"><a href="/resume.pdf" download className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-white"><FiDownload/>Download Resume</a><a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/30 px-5 py-3 font-semibold text-primary">Preview Resume <FiExternalLink/></a></div></div>
+ </div></section>;
 }

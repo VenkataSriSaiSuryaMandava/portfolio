@@ -45,9 +45,9 @@ export default function Hero() {
     "focus-visible:ring-2 focus-visible:ring-primary/50";
 
   const statusClass =
-    "flex min-h-[58px] w-full items-center gap-3 " +
-    "rounded-2xl border border-emerald-500/25 " +
-    "bg-emerald-500/10 px-4 py-3";
+    "flex min-h-[58px] w-full items-center gap-3 rounded-2xl " +
+    "border border-gray-200/80 bg-white/70 px-3 py-3 shadow-sm " +
+    "backdrop-blur-md dark:border-white/10 dark:bg-gray-900/60";
 
   return (
     <section
@@ -107,8 +107,8 @@ export default function Hero() {
 
           <h1 className="text-4xl font-extrabold
                          leading-[1.12] tracking-tight
-                         text-gray-900 dark:text-gray-100
-                         sm:text-5xl">
+
+                         sm:text-5xl bg-gradient-to-r from-blue-700 via-violet-600 to-pink-600 bg-clip-text text-transparent dark:from-blue-400 dark:via-violet-400 dark:to-pink-400">
 
             <span className="block">
               Venkata Sri Sai Surya
@@ -121,8 +121,8 @@ export default function Hero() {
           </h1>
 
           <h2 className="mt-5 text-xl font-bold
-                         text-gray-800 dark:text-gray-200
-                         sm:text-2xl lg:text-3xl">
+
+                         sm:text-2xl lg:text-3xl bg-gradient-to-r from-blue-700 via-violet-600 to-pink-600 bg-clip-text text-transparent dark:from-blue-300 dark:via-violet-300 dark:to-pink-300">
             AI &amp; Software Engineer
           </h2>
 
@@ -168,7 +168,7 @@ export default function Hero() {
             <div className="grid gap-3">
 
               <a
-                href="#projects"
+                href="#experience"
                 className={actionClass}
               >
                 Explore My Work
@@ -191,13 +191,7 @@ export default function Hero() {
             <div className="grid gap-3">
 
               <div className={statusClass}>
-                <span className="relative flex h-3 w-3 shrink-0">
-                  <span className="absolute inline-flex h-full
-                                   w-full animate-ping rounded-full
-                                   bg-emerald-400 opacity-40" />
-                  <span className="relative inline-flex h-3 w-3
-                                   rounded-full bg-emerald-500" />
-                </span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /></span>
 
                 <div className="text-left">
                   <p className="text-xs text-emerald-700
@@ -213,12 +207,7 @@ export default function Hero() {
 
               <div className={statusClass}>
 
-                <FiMapPin
-                  aria-hidden="true"
-                  className="shrink-0 text-lg
-                             text-emerald-600
-                             dark:text-emerald-400"
-                />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-300"><FiMapPin aria-hidden="true" /></span>
 
                 <div className="text-left">
                   <p className="text-xs text-emerald-700
@@ -227,7 +216,7 @@ export default function Hero() {
                   </p>
                   <p className="text-sm font-semibold
                                 text-gray-800 dark:text-gray-100">
-                    Fremont, California
+                    Fremont, California, United States
                   </p>
                 </div>
 

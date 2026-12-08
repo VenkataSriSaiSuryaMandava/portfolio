@@ -1,0 +1,42 @@
+"use client";
+import { useId } from "react";
+import ProjectArtwork from "./ProjectArtwork";
+import styles from "./ProjectDashboard.module.css";
+
+const designs = [
+ {match:/aegis/i, name:"Aegis AI", color:"#8b5cf6", nav:["Overview","Chat","Email","Calendar","To-do","Files","Career","Resume"], heading:"Your personal workspace", cards:["Today's agenda","Inbox","Tasks"], rows:["Upcoming events","Recent files","Resume workspace"], mode:"aegis"},
+ {match:/dispute/i,name:"Dispute Triage Lab",color:"#2563eb",nav:["Cases","Evidence","Decisions","Audit"],heading:"Dispute investigation",cards:["Case review","Evidence","Decision trace"],rows:["Transaction details","Delivery record","Audit trail"],mode:"chart"},
+ {match:/computer.use/i,name:"Computer-Use Automation",color:"#0891b2",nav:["Workflows","Browser","Replay","Logs"],heading:"Workflow execution",cards:["Observe","Decide","Execute"],rows:["Discover workflow","Validate action","Replay sequence"],mode:"flow"},
+ {match:/roomie/i,name:"RoomieConnect",color:"#059669",nav:["Overview","Groups","Expenses","Settle up"],heading:"Shared expenses",cards:["You owe","You are owed","Group balance"],rows:["Groceries · Split equally","Rent · Shared expense","Dinner · Custom split"],mode:"expense"},
+ {match:/crime/i,name:"Crime Analytics",color:"#2563eb",nav:["Overview","Regions","Trends","Reports"],heading:"Regional analytics",cards:["Hotspots","Time windows","Categories"],rows:["Region filters","Trend analysis","Report builder"],mode:"map"},
+ {match:/deepmed/i,name:"DeepMed",color:"#7c3aed",nav:["Datasets","Training","Evaluation"],heading:"Model research",cards:["Training","Validation","Evaluation"],rows:["Preprocessing","Model comparison","Experiment logs"],mode:"flow"},
+ {match:/blood sugar/i,name:"Blood Sugar Research",color:"#db2777",nav:["Signals","Features","Models"],heading:"Glucose signal simulation",cards:["Sensor stream","Prediction","Validation"],rows:["Time-series features","Ensemble model","Research output"],mode:"chart"},
+ {match:/parking/i,name:"Smart Parking",color:"#0d9488",nav:["Occupancy","Sensors","Network"],heading:"Parking availability",cards:["Spaces","Sensors","Updates"],rows:["Zone A","Zone B","Device events"],mode:"parking"},
+ {match:/crop stress/i,name:"Crop Stress Detection",color:"#65a30d",nav:["Fields","Imagery","Inference"],heading:"Multispectral analysis",cards:["Field imagery","Stress map","Inference"],rows:["Spectral bands","Field segments","Batch analysis"],mode:"crop"},
+ {match:/portfolio/i,name:"Portfolio",color:"#6366f1",nav:["Home","About","Projects","Skills"],heading:"Engineering portfolio",cards:["Experience","Projects","Skills"],rows:["Responsive layout","Project showcase","Contact"],mode:"portfolio"},
+];
+export default function ProjectDashboard({title}:{title:string}) {
+ const d=designs.find(x=>x.match.test(title)) ?? {...designs[9],name:title};
+ const uid=useId().replace(/:/g,"");
+ if (!/aegis|roomie/i.test(title)) return <ProjectArtwork title={title} />;
+ return <figure className="overflow-hidden rounded-xl border border-gray-200/80 bg-white dark:border-gray-700 dark:bg-slate-950">
+ <svg viewBox="0 0 640 360" role="img" aria-label={`${title} illustration of project workflow`} className="block w-full" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id={uid} x2="1" y2="1"><stop stopColor={d.color} stopOpacity=".18"/><stop offset="1" stopColor={d.color} stopOpacity=".02"/></linearGradient></defs>
+ <rect width="640" height="360" fill="#f8fafc"/>
+ 
+ <text x="52" y="22" fill="#334155" fontSize="11" fontWeight="700">{d.name}</text>
+ <rect y="36" width="118" height="324" fill="#eef2f7"/>
+ {d.nav.map((n,i)=><g key={n}><rect x="8" y={51+i*29} width="102" height="24" rx="5" fill={i===0?d.color:"transparent"} opacity={i===0?.15:1}/><circle cx="19" cy={63+i*29} r="3" fill={d.color}/><text x="30" y={67+i*29} fontSize="10" fill="#334155">{n}</text></g>)}
+ <text x="135" y="61" fontSize="16" fontWeight="700" fill="#172033">{d.heading}</text>
+ {d.cards.map((c,i)=><g key={c}><rect x={135+i*164} y="75" width="153" height="58" rx="8" fill="white" stroke="#e2e8f0"/><text x={146+i*164} y="94" fontSize="10" fill="#475569">{c}</text><rect x={146+i*164} y="106" width={64-i*8} height="7" rx="3" fill={d.color} opacity=".65"/><circle className={styles.pulse} cx={268+i*164} cy="110" r="5" fill={d.color}/></g>)}
+ <rect x="135" y="145" width="310" height="196" rx="9" fill="white" stroke="#e2e8f0"/><rect x="456" y="145" width="166" height="196" rx="9" fill="white" stroke="#e2e8f0"/>
+ <text x="469" y="166" fontSize="11" fontWeight="700" fill="#334155">Activity</text>
+ {d.rows.map((r,i)=><g key={r}><rect x="468" y={179+i*48} width="142" height="38" rx="6" fill={`url(#${uid})`}/><text x="475" y={193+i*48} fontSize="8.5" fill="#334155">{r}</text><rect x="475" y={201+i*48} width={70+i*12} height="4" rx="2" fill={d.color} opacity=".45"/></g>)}
+ {d.mode==="aegis"?<g><text x="150" y="166" fontSize="11" fill="#334155" fontWeight="700">Assistant chat</text><rect x="150" y="179" width="210" height="34" rx="8" fill="#f1f5f9"/><text x="160" y="193" fontSize="9" fill="#334155">Plan my day and organize my inbox.</text><rect x="180" y="224" width="250" height="53" rx="8" fill={`url(#${uid})`}/><text x="190" y="241" fontSize="9" fill="#334155">Calendar · Emails · Tasks · Career</text><text x="190" y="257" fontSize="9" fill="#334155">Your workspace, connected.</text><rect x="150" y="304" width="280" height="23" rx="6" fill="#f1f5f9"/><text x="160" y="319" fontSize="9" fill="#64748b">Ask your personal assistant…</text><circle className={styles.pulse} cx="416" cy="315" r="5" fill={d.color}/></g>:
+ d.mode==="expense"?<g><text x="150" y="166" fontSize="11" fontWeight="700" fill="#334155">Expense calculator · sample split</text><rect x="150" y="179" width="140" height="37" rx="5" fill="#ecfdf5"/><text x="160" y="203" fontSize="19" fontWeight="700" fill="#047857">$84.00 ÷ 3</text>{Array.from({length:9},(_,i)=><g key={i}><rect x={150+i%3*47} y={225+Math.floor(i/3)*33} width="41" height="27" rx="5" fill="#f1f5f9"/><text x={170+i%3*47} y={242+Math.floor(i/3)*33} textAnchor="middle" fontSize="12" fill="#334155">{i+1}</text></g>)}{[0,1,2].map(i=><g key={i}><circle cx="313" cy={203+i*45} r="10" fill={d.color} opacity=".25"/><text x="330" y={207+i*45} fontSize="11" fill="#334155">Person {i+1}</text><text x="429" y={207+i*45} textAnchor="end" fontSize="11" fill="#047857">$28</text></g>)}</g>:
+ d.mode==="flow"?<g><text x="150" y="166" fontSize="11" fontWeight="700" fill="#334155">Execution pipeline</text>{[0,1,2,3].map(i=><g key={i}><rect x={150+i%2*146} y={185+Math.floor(i/2)*74} width="132" height="53" rx="8" fill={`url(#${uid})`} stroke={d.color} strokeOpacity=".35"/><text x={216+i%2*146} y={215+Math.floor(i/2)*74} textAnchor="middle" fontSize="11" fill="#334155">{(d.name==="DeepMed"?["Data","Train","Evaluate","Validate"]:["Observe","Plan","Act","Replay"])[i]}</text></g>)}<path d="M282 211H296 M362 238V259 M296 285H282" stroke={d.color} strokeWidth="3" strokeDasharray="6 5" className={styles.flow}/></g>:
+ /map|crop|parking/.test(d.mode)?<g><text x="150" y="166" fontSize="11" fontWeight="700" fill="#334155">{d.mode==="parking"?"Occupancy map":"Spatial visualization"}</text>{Array.from({length:35},(_,i)=><rect key={i} x={150+i%7*40} y={180+Math.floor(i/7)*29} width="35" height="24" rx="3" fill={d.mode==="parking"?(i%3===0?"#fb7185":"#34d399"):["#dbeafe","#93c5fd","#86efac","#fcd34d",d.color][(i*7+Math.floor(i/7))%5]} opacity=".8" className={i%8===0?styles.pulse:undefined}/>)}</g>:
+ d.mode==="portfolio"?<g><rect x="150" y="178" width="280" height="145" rx="7" fill={`url(#${uid})`}/><circle cx="196" cy="225" r="25" fill={d.color} opacity=".35"/><text x="230" y="215" fontSize="13" fontWeight="700" fill="#334155">Surya Mandava</text><text x="230" y="234" fontSize="10" fill="#334155">AI &amp; Software Engineer</text>{[0,1,2].map(i=><rect key={i} x={163+i*85} y="269" width="77" height="37" rx="5" fill="white" stroke="#e2e8f0"/>)}</g>:
+ <g><text x="150" y="166" fontSize="11" fontWeight="700" fill="#334155">{d.name==="Dispute Triage Lab"?"Evidence review · illustrative":"Simulated signal"}</text>{[0,1,2,3].map(i=><path key={i} d={`M150 ${195+i*34}H430`} stroke="#e2e8f0"/>)}<path d="M150 300L182 273L215 286L247 229L280 247L312 214L345 239L380 195L430 208" fill="none" stroke={d.color} strokeWidth="3" strokeLinecap="round" className={styles.trace}/><circle cx="430" cy="208" r="5" fill={d.color} className={styles.pulse}/></g>}
+ </svg></figure>;
+}
